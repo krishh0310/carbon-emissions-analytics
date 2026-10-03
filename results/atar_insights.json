@@ -117,12 +117,12 @@
    }
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Fair-share CAGR = national forecast CAGR × min(national per-capita CO₂e ÷ state per-capita CO₂e, 2); excess = forecast_2029 ÷ (CO₂e_2024 × (1 + fair CAGR)^5) − 1",
    "inputs": "State & national CO₂e 2024; population 2024; reconciled P50 forecast 2029; national CAGR +1.49%/yr",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50, 5-yr) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-OD",
@@ -242,12 +242,12 @@
    }
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Fair-share CAGR = national forecast CAGR × min(national per-capita CO₂e ÷ state per-capita CO₂e, 2); excess = forecast_2029 ÷ (CO₂e_2024 × (1 + fair CAGR)^5) − 1",
    "inputs": "State & national CO₂e 2024; population 2024; reconciled P50 forecast 2029; national CAGR +1.49%/yr",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50, 5-yr) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-MP",
@@ -367,12 +367,12 @@
    }
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Fair-share CAGR = national forecast CAGR × min(national per-capita CO₂e ÷ state per-capita CO₂e, 2); excess = forecast_2029 ÷ (CO₂e_2024 × (1 + fair CAGR)^5) − 1",
    "inputs": "State & national CO₂e 2024; population 2024; reconciled P50 forecast 2029; national CAGR +1.49%/yr",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50, 5-yr) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-KA",
@@ -492,12 +492,12 @@
    }
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Fair-share CAGR = national forecast CAGR × min(national per-capita CO₂e ÷ state per-capita CO₂e, 2); excess = forecast_2029 ÷ (CO₂e_2024 × (1 + fair CAGR)^5) − 1",
    "inputs": "State & national CO₂e 2024; population 2024; reconciled P50 forecast 2029; national CAGR +1.49%/yr",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50, 5-yr) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-RJ",
@@ -617,12 +617,12 @@
    }
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Fair-share CAGR = national forecast CAGR × min(national per-capita CO₂e ÷ state per-capita CO₂e, 2); excess = forecast_2029 ÷ (CO₂e_2024 × (1 + fair CAGR)^5) − 1",
    "inputs": "State & national CO₂e 2024; population 2024; reconciled P50 forecast 2029; national CAGR +1.49%/yr",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50, 5-yr) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-TS",
@@ -689,12 +689,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "z = (growth_latest − mean(growth over prior 5 yrs)) ÷ max(sd(growth over prior 5 yrs), 1 pp); growth = CO₂e_t ÷ CO₂e_(t−1) − 1",
    "inputs": "Telangana power CO₂e 2018–2024; flagged when |z| ≥ 2 (≥ 3 = warning); sector ≥ 1 Mt",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-UP",
@@ -761,12 +761,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "z = (growth_latest − mean(growth over prior 5 yrs)) ÷ max(sd(growth over prior 5 yrs), 1 pp); growth = CO₂e_t ÷ CO₂e_(t−1) − 1",
    "inputs": "Uttar Pradesh power CO₂e 2018–2024; flagged when |z| ≥ 2 (≥ 3 = warning); sector ≥ 1 Mt",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-CG",
@@ -884,12 +884,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Industrial intensity = industry CO₂e (Mt) ÷ real GSDP (₹ lakh crore, 2011-12 prices)",
    "inputs": "2024; states with ≥ 1 Mt in the sector and ≥ 2 M people; 'high-GSDP' = top third by real GSDP",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP · Census population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-KA",
@@ -1015,12 +1015,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Per-capita transport = transport CO₂e (t) ÷ population",
    "inputs": "2024; states with ≥ 1 Mt in the sector and ≥ 2 M people; 'high-GSDP' = top third by real GSDP",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP · Census population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-AP",
@@ -1142,12 +1142,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Agricultural intensity = agriculture CO₂e (Mt) ÷ real GSDP (₹ lakh crore)",
    "inputs": "2024; states with ≥ 1 Mt in the sector and ≥ 2 M people; 'high-GSDP' = top third by real GSDP",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP · Census population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-WB",
@@ -1204,12 +1204,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Absolute decoupling year: GSDP_t > GSDP_(t−1) AND CO₂e_t < CO₂e_(t−1); streak counted back from the latest year. Index_t = value_t ÷ value_2019 × 100",
    "inputs": "Real GSDP (2011-12 ₹, MoSPI; imputed years excluded) and power CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-UP",
@@ -1327,12 +1327,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Industrial intensity = industry CO₂e (Mt) ÷ real GSDP (₹ lakh crore, 2011-12 prices)",
    "inputs": "2024; states with ≥ 1 Mt in the sector and ≥ 2 M people; 'high-GSDP' = top third by real GSDP",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP · Census population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-WB",
@@ -1458,12 +1458,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Per-capita transport = transport CO₂e (t) ÷ population",
    "inputs": "2024; states with ≥ 1 Mt in the sector and ≥ 2 M people; 'high-GSDP' = top third by real GSDP",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP · Census population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-TN",
@@ -1585,12 +1585,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Agricultural intensity = agriculture CO₂e (Mt) ÷ real GSDP (₹ lakh crore)",
    "inputs": "2024; states with ≥ 1 Mt in the sector and ≥ 2 M people; 'high-GSDP' = top third by real GSDP",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP · Census population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-AN",
@@ -1655,12 +1655,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-AP",
@@ -1725,12 +1725,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-AR",
@@ -1795,12 +1795,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-AS",
@@ -1865,12 +1865,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-BR",
@@ -1935,12 +1935,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-CG",
@@ -2005,12 +2005,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-CH",
@@ -2075,12 +2075,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-DH",
@@ -2145,12 +2145,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-DL",
@@ -2215,12 +2215,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-GA",
@@ -2285,12 +2285,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-GJ",
@@ -2355,12 +2355,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-HP",
@@ -2425,12 +2425,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-HR",
@@ -2495,12 +2495,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-JH",
@@ -2565,12 +2565,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-JK",
@@ -2635,12 +2635,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-KA",
@@ -2705,12 +2705,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-KL",
@@ -2775,12 +2775,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-LA",
@@ -2845,12 +2845,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-MH",
@@ -2915,12 +2915,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-ML",
@@ -2985,12 +2985,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-MN",
@@ -3055,12 +3055,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-MP",
@@ -3125,12 +3125,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-MZ",
@@ -3195,12 +3195,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-NL",
@@ -3265,12 +3265,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-OD",
@@ -3335,12 +3335,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-PB",
@@ -3405,12 +3405,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-PY",
@@ -3475,12 +3475,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-RJ",
@@ -3545,12 +3545,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-SK",
@@ -3615,12 +3615,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-TN",
@@ -3685,12 +3685,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-TR",
@@ -3755,12 +3755,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-TS",
@@ -3825,12 +3825,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-UK",
@@ -3895,12 +3895,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-UP",
@@ -3965,12 +3965,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-WB",
@@ -4035,12 +4035,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-DL",
@@ -4079,12 +4079,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Per-capita CO₂e = state CO₂e (t) ÷ population; India average = Σ CO₂e ÷ Σ population",
    "inputs": "2024; comparisons limited to states with ≥ 2 M people (≥ 20 M for the low end)",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-BR",
@@ -4116,12 +4116,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Per-capita CO₂e = state CO₂e (t) ÷ population; India average = Σ CO₂e ÷ Σ population",
    "inputs": "2024; comparisons limited to states with ≥ 2 M people (≥ 20 M for the low end)",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-CG",
@@ -4153,12 +4153,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Per-capita CO₂e = state CO₂e (t) ÷ population; India average = Σ CO₂e ÷ Σ population",
    "inputs": "2024; comparisons limited to states with ≥ 2 M people (≥ 20 M for the low end)",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-DL",
@@ -4190,12 +4190,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Per-capita CO₂e = state CO₂e (t) ÷ population; India average = Σ CO₂e ÷ Σ population",
    "inputs": "2024; comparisons limited to states with ≥ 2 M people (≥ 20 M for the low end)",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-KL",
@@ -4227,12 +4227,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Per-capita CO₂e = state CO₂e (t) ÷ population; India average = Σ CO₂e ÷ Σ population",
    "inputs": "2024; comparisons limited to states with ≥ 2 M people (≥ 20 M for the low end)",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": "IN-UK",
@@ -4264,12 +4264,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Per-capita CO₂e = state CO₂e (t) ÷ population; India average = Σ CO₂e ÷ Σ population",
    "inputs": "2024; comparisons limited to states with ≥ 2 M people (≥ 20 M for the low end)",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": null,
@@ -4375,12 +4375,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Intensity_t = Σ_states sector CO₂e_t ÷ Σ_states real GSDP_t; CAGR = (I_end ÷ I_2015)^(1/n) − 1",
    "inputs": "National totals 2005–2024",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": null,
@@ -4486,12 +4486,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Intensity_t = Σ_states sector CO₂e_t ÷ Σ_states real GSDP_t; CAGR = (I_end ÷ I_2015)^(1/n) − 1",
    "inputs": "National totals 2005–2024",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": null,
@@ -4597,12 +4597,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "Intensity_t = Σ_states sector CO₂e_t ÷ Σ_states real GSDP_t; CAGR = (I_end ÷ I_2015)^(1/n) − 1",
    "inputs": "National totals 2005–2024",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  },
  {
   "state_code": null,
@@ -4660,11 +4660,11 @@
    ]
   },
   "how": {
-   "updated": "2026-09-27",
+   "updated": "2026-09-28",
    "formula": "GEF_t = Σ plant CO₂_t ÷ Σ plant net generation_t (grid-connected coal, gas, oil, hydro, nuclear)",
    "inputs": "CEA CO₂ Baseline Database v22, FY2017–FY2024 (FY t–t+1 → year t)",
    "source": "CEA CO₂ Baseline Database"
   },
-  "generated_at": "2026-09-27T10:52:04Z"
+  "generated_at": "2026-09-28T04:44:17Z"
  }
 ]

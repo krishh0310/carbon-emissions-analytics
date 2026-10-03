@@ -1,7 +1,7 @@
 {
  "naive": {
   "name": "naive",
-  "version": "20260927",
+  "version": "20260928",
   "target": "co2e_mt",
   "level": "state_sector",
   "metrics": {
@@ -23,7 +23,7 @@
  },
  "lightgbm_sector": {
   "name": "lightgbm_sector",
-  "version": "20260927",
+  "version": "20260928",
   "target": "co2e_mt",
   "level": "state_sector",
   "metrics": {
@@ -40,12 +40,12 @@
    "test_reconciled_mase_h3": 2.916966911859037,
    "test_reconciled_mase_h5": 3.863221548265738
   },
-  "train_time_s": 9.2,
+  "train_time_s": 8.6,
   "checkpoint_path": null
  },
  "gru": {
   "name": "gru",
-  "version": "20260927",
+  "version": "20260928",
   "target": "co2e_mt",
   "level": "state_sector",
   "metrics": {
@@ -62,12 +62,12 @@
    "test_reconciled_mase_h3": 2.7755306775937454,
    "test_reconciled_mase_h5": 2.7587035897027254
   },
-  "train_time_s": 24.2,
+  "train_time_s": 21.6,
   "checkpoint_path": null
  },
  "mt_tft": {
   "name": "mt_tft",
-  "version": "20260927",
+  "version": "20260928",
   "target": "co2e_mt",
   "level": "state_sector",
   "metrics": {
@@ -84,12 +84,12 @@
    "test_reconciled_mase_h3": 2.825680878700262,
    "test_reconciled_mase_h5": 3.203852785438734
   },
-  "train_time_s": 32.8,
+  "train_time_s": 30.8,
   "checkpoint_path": null
  },
  "drift": {
   "name": "drift",
-  "version": "20260927",
+  "version": "20260928",
   "target": "co2e_mt",
   "level": "state_sector",
   "metrics": {
@@ -111,7 +111,7 @@
  },
  "lightgbm": {
   "name": "lightgbm",
-  "version": "20260927",
+  "version": "20260928",
   "target": "co2e_mt",
   "level": "state_sector",
   "metrics": {
@@ -133,7 +133,7 @@
  },
  "tcn": {
   "name": "tcn",
-  "version": "20260927",
+  "version": "20260928",
   "target": "co2e_mt",
   "level": "state_sector",
   "metrics": {
@@ -150,12 +150,12 @@
    "test_reconciled_mase_h3": 2.8001316250120283,
    "test_reconciled_mase_h5": 2.6955852238874014
   },
-  "train_time_s": 46.6,
+  "train_time_s": 47.2,
   "checkpoint_path": null
  },
  "seq2seq_attn": {
   "name": "seq2seq_attn",
-  "version": "20260927",
+  "version": "20260928",
   "target": "co2e_mt",
   "level": "state_sector",
   "metrics": {
@@ -172,12 +172,12 @@
    "test_reconciled_mase_h3": 2.8826596393988724,
    "test_reconciled_mase_h5": 3.255595926187465
   },
-  "train_time_s": 29.8,
+  "train_time_s": 26.9,
   "checkpoint_path": null
  },
  "tft": {
   "name": "tft",
-  "version": "20260927",
+  "version": "20260928",
   "target": "co2e_mt",
   "level": "state_sector",
   "metrics": {
@@ -194,12 +194,12 @@
    "test_reconciled_mase_h3": 2.607416928537071,
    "test_reconciled_mase_h5": 2.499396196314921
   },
-  "train_time_s": 91.5,
+  "train_time_s": 87.6,
   "checkpoint_path": null
  },
  "mt_gru": {
   "name": "mt_gru",
-  "version": "20260927",
+  "version": "20260928",
   "target": "co2e_mt",
   "level": "state_sector",
   "metrics": {
@@ -216,7 +216,7 @@
    "test_reconciled_mase_h3": 2.7387403950761247,
    "test_reconciled_mase_h5": 2.6283369103779037
   },
-  "train_time_s": 32.9,
+  "train_time_s": 30.1,
   "checkpoint_path": null
  }
 }
