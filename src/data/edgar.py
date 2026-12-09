@@ -86,8 +86,8 @@ def city_weights(lats: np.ndarray, lons: np.ndarray) -> pd.DataFrame:
                                          np.cos(p1) * np.cos(p2) * np.sin(np.radians(lo - c.lon) / 2) ** 2))
         iy, ix = np.nonzero(d <= c.buffer_km)
         if len(iy) == 0:  # tiny islands: nearest cell
-            iy, ix = np.unravel_index(np.argmin(d), d.shape)
-            iy, ix = np.atleast_1d(iy), np.atleast_1d(ix)
+            nearest_y, nearest_x = np.unravel_index(np.argmin(d), d.shape)
+            iy, ix = np.atleast_1d(nearest_y), np.atleast_1d(nearest_x)
         rows.append(pd.DataFrame({"iy": iy, "ix": ix, "city_id": c.id}))
     return pd.concat(rows)
 
@@ -95,7 +95,7 @@ def city_weights(lats: np.ndarray, lons: np.ndarray) -> pd.DataFrame:
 def aggregate(bounds: gpd.GeoDataFrame, years: range) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Returns (state_year_sectors, city_year_sectors) in MtCO2."""
     st_rows, ct_rows = [], []
-    sw = cw = None
+    weights: tuple[pd.DataFrame, pd.DataFrame] | None = None
     for sector, col in SECTORS.items():
         for y in years:
             try:
@@ -103,9 +103,9 @@ def aggregate(bounds: gpd.GeoDataFrame, years: range) -> tuple[pd.DataFrame, pd.
             except RuntimeError as e:
                 print(f"  [edgar] skip {sector} {y}: {e}")
                 continue
-            if sw is None:
-                sw = state_weights(bounds, da.lat.values, da.lon.values)
-                cw = city_weights(da.lat.values, da.lon.values)
+            if weights is None:
+                weights = state_weights(bounds, da.lat.values, da.lon.values), city_weights(da.lat.values, da.lon.values)
+            sw, cw = weights
             vals = arr[sw.iy.values, sw.ix.values] * sw.frac.values
             s = pd.Series(vals).groupby(sw.code.values).sum() / 1e6
             st_rows += [{"state_code": k, "year": y, "sector": col, "value": v} for k, v in s.items()]

@@ -92,11 +92,13 @@ def prefetch(years, workers: int = 16) -> list:
 
 def build(bounds: gpd.GeoDataFrame, years) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Returns (state_sector: state_code, sector, year, co2e_mt, co2_mt, ch4_co2e_mt, n2o_co2e_mt, source, method,
-    confidence) and (city_sector: city_id, sector, year, co2e_mt). Missing grids are logged and treated as 0."""
-    sw = cw = None
-    st_rows, ct_rows, missing = [], [], []
+    confidence) and (city_sector: city_id, sector, year, co2e_mt). Missing component grids are logged and treated as 0."""
+    weights: tuple[pd.DataFrame, pd.DataFrame] | None = None
+    st_rows: list[dict] = []
+    ct_rows: list[dict] = []
+    missing = []
 
-    def agg(arr):
+    def agg(arr, sw, cw):
         s = pd.Series(arr[sw.iy.values, sw.ix.values] * sw.frac.values).groupby(sw.code.values).sum() / 1e6
         c = pd.Series(arr[cw.iy.values, cw.ix.values]).groupby(cw.city_id.values).sum() / 1e6
         return s, c
@@ -111,14 +113,15 @@ def build(bounds: gpd.GeoDataFrame, years) -> tuple[pd.DataFrame, pd.DataFrame]:
             except RuntimeError:
                 missing.append((gas, sec, y))
                 continue
-            if sw is None:
+            if weights is None:
                 sw = edgar.state_weights(bounds, da.lat.values, da.lon.values)
                 cw = edgar.city_weights(da.lat.values, da.lon.values)
+                weights = sw, cw
                 u = sw[["iy", "ix"]].drop_duplicates()
                 india = (u.iy.values, u.ix.values)
             if sec in DIFFUSE:
                 arr = undump(arr, india)
-            s, c = agg(arr)
+            s, c = agg(arr, *weights)
             if sec == "TOTALS":
                 tot_s, tot_c = s, c
                 continue
@@ -128,7 +131,9 @@ def build(bounds: gpd.GeoDataFrame, years) -> tuple[pd.DataFrame, pd.DataFrame]:
                         GWP["CH4_bio"] if sector in BIO else GWP["CH4_fossil"]
                     for ser, acc in ((s, acc_s), (c, acc_c)):
                         acc[(sector, gas)] = acc.get((sector, gas), 0) + ser * f
-        # OTHER CO2 = TOTALS − Σ assigned CO2 (can be slightly <0 from grid rounding -> clipped, logged)
+        if tot_s is None or tot_c is None:
+            raise RuntimeError(f"Required EDGAR CO2 TOTALS grid missing for {y}")
+        # OTHER CO2 = TOTALS − Σ assigned CO2 (negative residuals are clipped).
         for tot, acc, rows, idcol in ((tot_s, acc_s, st_rows, "state_code"), (tot_c, acc_c, ct_rows, "city_id")):
             assigned = sum(v for (sec, gas), v in acc.items() if gas == "CO2")
             acc[("OTHER", "CO2")] = (tot - assigned).clip(lower=0)

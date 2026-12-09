@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { Area, Brush, ComposedChart, Legend, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -47,6 +47,18 @@ export default function SectorDetail() {
   const [scenarioError, setScenarioError] = useState("");
   const [running, setRunning] = useState(false);
   const [copied, setCopied] = useState(false);
+  const label = SECTOR_LABEL[sector];
+  const runScenario = useCallback(async () => {
+    setRunning(true); setScenarioError("");
+    try { setScenario(await api("/api/v2/scenarios/run", { method: "POST", body: JSON.stringify({ name: `${label} scenario`, states: [code], ...params }) })); }
+    catch (e) { setScenarioError(e instanceof Error ? e.message : "Scenario failed"); }
+    finally { setRunning(false); }
+  }, [code, label, params]);
+  useEffect(() => {
+    if (!valid || !Object.keys(params).length) return;
+    const timer = window.setTimeout(() => { void runScenario(); }, 700);
+    return () => window.clearTimeout(timer);
+  }, [valid, params, runScenario]);
   const peerData = useQuery({ queryKey: ["sector-peers", sector, peers], enabled: peers.length > 0,
     queryFn: async () => Promise.all(peers.map(async (c) => ({ code: c, history: await api(`/api/v2/states/${c}/sectors`), forecast: await api(`/api/v2/states/${c}/sectors/${sector}/forecast`) }))) });
   const rows = useMemo(() => {
@@ -56,7 +68,6 @@ export default function SectorDetail() {
     return [...history, ...forecast.map((p) => ({ year: p.year, median: d.val(p), fan: [p.p10, p.p90] }))];
   }, [d, sector]);
   if (!valid) return <p>Unknown sector. <Link to={`/state/${code}`}>Back to state</Link></p>;
-  const label = SECTOR_LABEL[sector];
   const changes = d.years.slice(1).map((year) => ({ year, delta: (d.bySector[sector][year] ?? 0) - (d.bySector[sector][year - 1] ?? 0) }));
   const mean = changes.reduce((sum, x) => sum + x.delta, 0) / (changes.length || 1);
   const sd = Math.sqrt(changes.reduce((sum, x) => sum + (x.delta - mean) ** 2, 0) / (changes.length || 1));
@@ -87,17 +98,6 @@ export default function SectorDetail() {
     return { ...r, scenario: p?.scenario_p50, scenarioFan: p ? [p.scenario_p10, p.scenario_p90] : undefined };
   });
   const csv = rows.map((r: any) => ({ year: r.year, observed_mt: r.observed ?? null, p10_mt: r.fan?.[0] ?? null, p50_mt: r.median ?? null, p90_mt: r.fan?.[1] ?? null }));
-  const runScenario = async () => {
-    setRunning(true); setScenarioError("");
-    try { setScenario(await api("/api/v2/scenarios/run", { method: "POST", body: JSON.stringify({ name: `${label} scenario`, states: [code], ...params }) })); }
-    catch (e) { setScenarioError(e instanceof Error ? e.message : "Scenario failed"); }
-    finally { setRunning(false); }
-  };
-  useEffect(() => {
-    if (!Object.keys(params).length) return;
-    const timer = window.setTimeout(() => { void runScenario(); }, 700);
-    return () => window.clearTimeout(timer);
-  }, [params]);
   return <div className="grid gap-4 pb-12">
     <nav className="text-xs text-slate-500"><Link className="text-emerald-500 hover:underline" to={`/state/${code}`}>← {d.name ?? code} State Explorer</Link> / {label}</nav>
     <header><h1 className="text-3xl font-semibold">{d.name ?? code} · {label}</h1><p className="text-sm text-slate-500">EDGAR-downscaled estimates · AR6 GWP-100 · reconciled forecast through {d.fcYears.at(-1) ?? "—"}</p></header>

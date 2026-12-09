@@ -14,6 +14,19 @@ ROOT = Path(__file__).resolve().parents[1]
 SEC_PANEL = ROOT / "data" / "processed" / "india_states_sector_panel.parquet"
 
 
+def test_missing_required_co2_total_stops_ingestion(monkeypatch):
+    from src.data import sectors
+
+    monkeypatch.setattr(sectors, "MAP", {})
+
+    def missing(*args):
+        raise RuntimeError("grid unavailable")
+
+    monkeypatch.setattr(sectors.edgar, "_nc", missing)
+    with pytest.raises(RuntimeError, match="Required EDGAR CO2 TOTALS grid missing for 2024"):
+        sectors.build(None, [2024])
+
+
 def synthetic_sector_panel(n_states=4, start=1995, end=2024, seed=0) -> tuple[pd.DataFrame, pd.DataFrame]:
     st = synthetic_panel(start, end, n_states, seed)
     rng = np.random.default_rng(seed)
