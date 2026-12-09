@@ -160,7 +160,7 @@ def run(models: list[str], fast: bool = False, final: bool = True, transfer: boo
         wl = w.subset(sel)
         ql = fm.predict(wl)
         recl, _ = E.reconcile_two_level(wl, E.to_level(wl, ql)[..., 1], sbase_latest, wd)
-        f = E.to_frame(wl, ql, name, recl)
+        f = E.to_frame(wl, ql, name, recl, production=True)
         f["sector"] = np.tile(np.array(w.sectors)[wl.sector], len(E.HORIZONS))
         require_sector_coverage(f, list(w.codes), latest)
         fcs.append(f)

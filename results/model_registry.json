@@ -1,7 +1,7 @@
 {
  "naive": {
   "name": "naive",
-  "version": "20260928",
+  "version": "20261209",
   "target": "co2_mt",
   "horizons": [
    1,
@@ -25,7 +25,7 @@
  },
  "drift": {
   "name": "drift",
-  "version": "20260928",
+  "version": "20261209",
   "target": "co2_mt",
   "horizons": [
    1,
@@ -49,7 +49,7 @@
  },
  "ridge": {
   "name": "ridge",
-  "version": "20260928",
+  "version": "20261209",
   "target": "co2_mt",
   "horizons": [
    1,
@@ -60,22 +60,22 @@
    "alpha": 10.0
   },
   "metrics": {
-   "train_mase_h1": 0.7372491562720921,
-   "train_mase_h3": 1.316027447133774,
-   "train_mase_h5": 1.8125216422195283,
-   "val_mase_h1": 1.6409837390314066,
-   "val_mase_h3": 3.1071085746353346,
-   "val_mase_h5": 4.346154940542685,
-   "test_mase_h1": 2.3112794323629062,
-   "test_mase_h3": 5.118014525342811,
-   "test_mase_h5": 10.99692639208695
+   "train_mase_h1": 0.7179548881386745,
+   "train_mase_h3": 1.1972234467150555,
+   "train_mase_h5": 1.4966391201820344,
+   "val_mase_h1": 1.6591515407649582,
+   "val_mase_h3": 3.170316815452927,
+   "val_mase_h5": 3.94222549200724,
+   "test_mase_h1": 2.20141269791403,
+   "test_mase_h3": 5.009472478865677,
+   "test_mase_h5": 10.685846479756293
   },
   "checkpoint_path": "models/checkpoints/ridge.joblib",
-  "train_time_s": 0.11
+  "train_time_s": 0.07
  },
  "lightgbm": {
   "name": "lightgbm",
-  "version": "20260928",
+  "version": "20261209",
   "target": "co2_mt",
   "horizons": [
    1,
@@ -88,22 +88,22 @@
    "num_leaves": 15
   },
   "metrics": {
-   "train_mase_h1": 0.31705267374710805,
-   "train_mase_h3": 0.45979930558477156,
-   "train_mase_h5": 0.4246341115321754,
-   "val_mase_h1": 0.990478353872236,
-   "val_mase_h3": 2.2535063137081583,
-   "val_mase_h5": 3.1860910928222324,
-   "test_mase_h1": 1.7152610092322043,
-   "test_mase_h3": 3.8269064188498376,
-   "test_mase_h5": 6.25154934530779
+   "train_mase_h1": 0.31885596024766794,
+   "train_mase_h3": 0.4399966940956544,
+   "train_mase_h5": 0.40733118695547,
+   "val_mase_h1": 0.9984891867410202,
+   "val_mase_h3": 2.290079725799395,
+   "val_mase_h5": 3.015572988489213,
+   "test_mase_h1": 1.7118607724880872,
+   "test_mase_h3": 3.8766509607112196,
+   "test_mase_h5": 6.074563251978385
   },
   "checkpoint_path": "models/checkpoints/lightgbm.joblib",
-  "train_time_s": 1.55
+  "train_time_s": 1.63
  },
  "arima": {
   "name": "arima",
-  "version": "20260928",
+  "version": "20261209",
   "target": "co2_mt",
   "horizons": [
    1,
@@ -114,22 +114,22 @@
    "top_n": 10
   },
   "metrics": {
-   "train_mase_h1": 0.534729027931585,
-   "train_mase_h3": 1.2064334695261856,
-   "train_mase_h5": 1.7948918590627727,
-   "val_mase_h1": 0.9862901197556995,
-   "val_mase_h3": 1.9056783437801834,
-   "val_mase_h5": 2.929741883097125,
-   "test_mase_h1": 1.753530119224415,
-   "test_mase_h3": 3.583626595399129,
-   "test_mase_h5": 3.91210916136931
+   "train_mase_h1": 0.5346659911798086,
+   "train_mase_h3": 1.2065577296800494,
+   "train_mase_h5": 1.7947898816537515,
+   "val_mase_h1": 0.9864873908681637,
+   "val_mase_h3": 1.9052731943293564,
+   "val_mase_h5": 2.9294952999870945,
+   "test_mase_h1": 1.753731279602022,
+   "test_mase_h3": 3.5841600509905795,
+   "test_mase_h5": 3.9120762093867847
   },
   "checkpoint_path": "models/checkpoints/arima.joblib",
   "train_time_s": 0.0
  },
  "lstm": {
   "name": "lstm",
-  "version": "20260928",
+  "version": "20261209",
   "target": "co2_mt",
   "horizons": [
    1,
@@ -146,22 +146,22 @@
    "patience": 25
   },
   "metrics": {
-   "train_mase_h1": 0.520924312483317,
-   "train_mase_h3": 0.6064784419626617,
-   "train_mase_h5": 0.7468771660001964,
-   "val_mase_h1": 1.0987912314372366,
-   "val_mase_h3": 1.807454944854084,
-   "val_mase_h5": 2.1601767294760714,
-   "test_mase_h1": 1.8563625696237662,
-   "test_mase_h3": 4.052654362596444,
-   "test_mase_h5": 4.68236473256587
+   "train_mase_h1": 0.5090513461595751,
+   "train_mase_h3": 0.6730984256924666,
+   "train_mase_h5": 0.8862887420894979,
+   "val_mase_h1": 1.2022091685811496,
+   "val_mase_h3": 1.968386785865306,
+   "val_mase_h5": 2.3102694963141537,
+   "test_mase_h1": 1.9424777021135684,
+   "test_mase_h3": 4.1250685643776235,
+   "test_mase_h5": 5.5215202493209
   },
   "checkpoint_path": "models/checkpoints/final/lstm.ckpt",
-  "train_time_s": 3.38
+  "train_time_s": 2.82
  },
  "gru": {
   "name": "gru",
-  "version": "20260928",
+  "version": "20261209",
   "target": "co2_mt",
   "horizons": [
    1,
@@ -178,22 +178,22 @@
    "patience": 25
   },
   "metrics": {
-   "train_mase_h1": 0.55689791117229,
-   "train_mase_h3": 0.8301460907242751,
-   "train_mase_h5": 1.012895345254264,
-   "val_mase_h1": 1.3947586083928303,
-   "val_mase_h3": 2.288083256030614,
-   "val_mase_h5": 2.2938022162612786,
-   "test_mase_h1": 2.2797504336320817,
-   "test_mase_h3": 5.500285242105572,
-   "test_mase_h5": 7.909274471752113
+   "train_mase_h1": 0.5476887147232736,
+   "train_mase_h3": 0.7215182782533086,
+   "train_mase_h5": 0.9532017190130283,
+   "val_mase_h1": 1.3712911477694691,
+   "val_mase_h3": 2.2447985164388053,
+   "val_mase_h5": 2.048172241269766,
+   "test_mase_h1": 2.2307918095028834,
+   "test_mase_h3": 5.914471145227116,
+   "test_mase_h5": 6.791167006033354
   },
   "checkpoint_path": "models/checkpoints/final/gru.ckpt",
-  "train_time_s": 2.0
+  "train_time_s": 2.08
  },
  "tcn": {
   "name": "tcn",
-  "version": "20260928",
+  "version": "20261209",
   "target": "co2_mt",
   "horizons": [
    1,
@@ -210,22 +210,22 @@
    "patience": 25
   },
   "metrics": {
-   "train_mase_h1": 0.5012051050419516,
-   "train_mase_h3": 0.712099608080727,
-   "train_mase_h5": 0.8359317457404496,
-   "val_mase_h1": 1.2508403534503454,
-   "val_mase_h3": 2.068118179731483,
-   "val_mase_h5": 1.9621101927754003,
-   "test_mase_h1": 1.9503153566828824,
-   "test_mase_h3": 5.338865306799603,
-   "test_mase_h5": 7.914616115487383
+   "train_mase_h1": 0.5600438235594726,
+   "train_mase_h3": 0.7882191798477269,
+   "train_mase_h5": 0.948173863519301,
+   "val_mase_h1": 1.0818470205929827,
+   "val_mase_h3": 1.8948417348670654,
+   "val_mase_h5": 2.1280176726103788,
+   "test_mase_h1": 1.8363670778344594,
+   "test_mase_h3": 4.768185348709103,
+   "test_mase_h5": 7.051374662013978
   },
   "checkpoint_path": "models/checkpoints/final/tcn.ckpt",
-  "train_time_s": 8.58
+  "train_time_s": 6.71
  },
  "seq2seq_attn": {
   "name": "seq2seq_attn",
-  "version": "20260928",
+  "version": "20261209",
   "target": "co2_mt",
   "horizons": [
    1,
@@ -242,22 +242,22 @@
    "patience": 25
   },
   "metrics": {
-   "train_mase_h1": 1.0350801075096718,
-   "train_mase_h3": 1.4374429788119354,
-   "train_mase_h5": 2.1524946490369095,
-   "val_mase_h1": 1.3103954272934857,
-   "val_mase_h3": 1.9867338095302296,
-   "val_mase_h5": 2.4824399162289654,
-   "test_mase_h1": 1.9614078717130794,
-   "test_mase_h3": 3.3178685487988195,
-   "test_mase_h5": 3.0782401490131375
+   "train_mase_h1": 0.4101493437818679,
+   "train_mase_h3": 0.4667018177739316,
+   "train_mase_h5": 0.5981025863016924,
+   "val_mase_h1": 2.350457574129934,
+   "val_mase_h3": 2.115311661211277,
+   "val_mase_h5": 2.4874116038591803,
+   "test_mase_h1": 4.714134623374236,
+   "test_mase_h3": 4.5344865494548054,
+   "test_mase_h5": 3.6031809855657317
   },
   "checkpoint_path": "models/checkpoints/final/seq2seq_attn.ckpt",
-  "train_time_s": 1.27
+  "train_time_s": 3.8
  },
  "tft": {
   "name": "tft",
-  "version": "20260928",
+  "version": "20261209",
   "target": "co2_mt",
   "horizons": [
    1,
@@ -273,22 +273,22 @@
    "patience": 25
   },
   "metrics": {
-   "train_mase_h1": 0.6724918506782036,
-   "train_mase_h3": 1.0352274877465668,
-   "train_mase_h5": 1.2421346273105407,
-   "val_mase_h1": 2.594119416780946,
-   "val_mase_h3": 2.203092830484761,
-   "val_mase_h5": 2.362438767187202,
-   "test_mase_h1": 4.291399081996115,
-   "test_mase_h3": 4.437909957318348,
-   "test_mase_h5": 4.469442979343959
+   "train_mase_h1": 0.7377463467868445,
+   "train_mase_h3": 1.2587928406929454,
+   "train_mase_h5": 1.6868328672136794,
+   "val_mase_h1": 1.7953854183994158,
+   "val_mase_h3": 2.2651288901293913,
+   "val_mase_h5": 2.5603238779237807,
+   "test_mase_h1": 2.421098071691072,
+   "test_mase_h3": 3.2278995504518604,
+   "test_mase_h5": 2.6524583735005676
   },
   "checkpoint_path": "models/checkpoints/final/tft.ckpt",
-  "train_time_s": 8.17
+  "train_time_s": 3.9
  },
  "deepar": {
   "name": "deepar",
-  "version": "20260928",
+  "version": "20261209",
   "target": "co2_mt",
   "horizons": [
    1,
@@ -305,17 +305,17 @@
    "patience": 25
   },
   "metrics": {
-   "train_mase_h1": 0.6476542994738108,
-   "train_mase_h3": 1.3353948698177305,
-   "train_mase_h5": 1.587101717469953,
-   "val_mase_h1": 1.259392102698207,
-   "val_mase_h3": 2.2744202924949253,
-   "val_mase_h5": 2.6184107108689236,
-   "test_mase_h1": 2.9186418396748572,
-   "test_mase_h3": 4.27005577314676,
-   "test_mase_h5": 3.188027594660081
+   "train_mase_h1": 0.591834080722635,
+   "train_mase_h3": 0.9032769525776453,
+   "train_mase_h5": 1.070876121119126,
+   "val_mase_h1": 1.1436992460506792,
+   "val_mase_h3": 2.2288803742300134,
+   "val_mase_h5": 2.7809500954338633,
+   "test_mase_h1": 2.2085409544786576,
+   "test_mase_h3": 3.652862138140876,
+   "test_mase_h5": 3.792265939036681
   },
   "checkpoint_path": "models/checkpoints/final/deepar.ckpt",
-  "train_time_s": 2.62
+  "train_time_s": 4.4
  }
 }

@@ -3,22 +3,22 @@
   "state_code": "IN-CG",
   "sector": null,
   "type": "WATCHLIST",
-  "severity": "alert",
-  "title": "Chhattisgarh forecast exceeds fair-share path by 15%",
-  "body": "Chhattisgarh's 2029 forecast (341.8 Mt CO₂e, +3.2%/yr) exceeds its fair-share trajectory (+0.5%/yr) by 15% — driven by power + industry.",
-  "title_hi": "छत्तीसगढ़ का पूर्वानुमान उचित-हिस्सा पथ से 15% अधिक",
-  "body_hi": "छत्तीसगढ़ का 2029 पूर्वानुमान (341.8 Mt CO₂e, +3.2% प्रति वर्ष) उसके उचित-हिस्सा पथ (+0.5% प्रति वर्ष) से 15% अधिक है — मुख्यतः बिजली + उद्योग के कारण।",
+  "severity": "warning",
+  "title": "Chhattisgarh forecast exceeds fair-share path by 7%",
+  "body": "Chhattisgarh's 2029 forecast (316.4 Mt CO₂e, +1.6%/yr) exceeds its fair-share trajectory (+0.3%/yr) by 7% — driven by industry + power.",
+  "title_hi": "छत्तीसगढ़ का पूर्वानुमान उचित-हिस्सा पथ से 7% अधिक",
+  "body_hi": "छत्तीसगढ़ का 2029 पूर्वानुमान (316.4 Mt CO₂e, +1.6% प्रति वर्ष) उसके उचित-हिस्सा पथ (+0.3% प्रति वर्ष) से 7% अधिक है — मुख्यतः उद्योग + बिजली के कारण।",
   "evidence": {
-   "forecast_mt": 341.7946,
+   "forecast_mt": 316.3638,
    "now_mt": 291.7585,
-   "cagr_pct": 3.2163,
-   "fair_cagr_pct": 0.4534,
-   "national_cagr_pct": 1.4864,
-   "excess_pct": 14.5299,
+   "cagr_pct": 1.6325,
+   "fair_cagr_pct": 0.3113,
+   "national_cagr_pct": 1.0205,
+   "excess_pct": 6.7616,
    "drivers": {
-    "POWER": 28.702,
-    "INDUSTRY": 15.902,
-    "OTHER": 2.413
+    "INDUSTRY": 12.151,
+    "POWER": 8.588,
+    "AGRICULTURE": 1.153
    }
   },
   "viz": {
@@ -62,213 +62,88 @@
     },
     {
      "year": 2025,
-     "forecast": 299.275,
+     "forecast": 300.372,
      "band": [
-      282.281,
-      317.51
+      281.887,
+      316.619
      ],
-     "fair": 293.081,
-     "fair_hi": 296.095
+     "fair": 292.667,
+     "fair_hi": 294.736
     },
     {
      "year": 2026,
-     "forecast": 309.361,
+     "forecast": 304.769,
      "band": [
-      275.473,
-      332.975
+      278.262,
+      331.703
      ],
-     "fair": 294.41,
-     "fair_hi": 300.496
+     "fair": 293.578,
+     "fair_hi": 297.743
     },
     {
      "year": 2027,
-     "forecast": 320.853,
+     "forecast": 308.906,
      "band": [
-      283.83,
-      340.847
+      282.094,
+      337.855
      ],
-     "fair": 295.745,
-     "fair_hi": 304.963
+     "fair": 294.491,
+     "fair_hi": 300.782
     },
     {
      "year": 2028,
-     "forecast": 332.67,
+     "forecast": 314.107,
      "band": [
-      287.948,
-      359.127
+      289.387,
+      362.502
      ],
-     "fair": 297.086,
-     "fair_hi": 309.496
+     "fair": 295.408,
+     "fair_hi": 303.851
     },
     {
      "year": 2029,
-     "forecast": 341.795,
+     "forecast": 316.364,
      "band": [
-      288.581,
-      373.898
+      289.032,
+      377.389
      ],
-     "fair": 298.433,
-     "fair_hi": 314.096
+     "fair": 296.327,
+     "fair_hi": 306.952
     }
    ],
    "labels": {
-    "fair": "fair-share path (+0.5%/yr)",
-    "fair_hi": "national pace (+1.5%/yr)"
+    "fair": "fair-share path (+0.3%/yr)",
+    "fair_hi": "national pace (+1.0%/yr)"
    }
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Fair-share CAGR = national forecast CAGR × min(national per-capita CO₂e ÷ state per-capita CO₂e, 2); excess = forecast_2029 ÷ (CO₂e_2024 × (1 + fair CAGR)^5) − 1",
-   "inputs": "State & national CO₂e 2024; population 2024; reconciled P50 forecast 2029; national CAGR +1.49%/yr",
+   "inputs": "State & national CO₂e 2024; population 2024; reconciled P50 forecast 2029; national CAGR +1.02%/yr",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50, 5-yr) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
- },
- {
-  "state_code": "IN-OD",
-  "sector": null,
-  "type": "WATCHLIST",
-  "severity": "warning",
-  "title": "Odisha forecast exceeds fair-share path by 7%",
-  "body": "Odisha's 2029 forecast (302.5 Mt CO₂e, +2.2%/yr) exceeds its fair-share trajectory (+0.7%/yr) by 7% — driven by power + industry.",
-  "title_hi": "ओडिशा का पूर्वानुमान उचित-हिस्सा पथ से 7% अधिक",
-  "body_hi": "ओडिशा का 2029 पूर्वानुमान (302.5 Mt CO₂e, +2.2% प्रति वर्ष) उसके उचित-हिस्सा पथ (+0.7% प्रति वर्ष) से 7% अधिक है — मुख्यतः बिजली + उद्योग के कारण।",
-  "evidence": {
-   "forecast_mt": 302.4614,
-   "now_mt": 271.2289,
-   "cagr_pct": 2.2037,
-   "fair_cagr_pct": 0.744,
-   "national_cagr_pct": 1.4864,
-   "excess_pct": 7.4578,
-   "drivers": {
-    "POWER": 15.568,
-    "INDUSTRY": 11.058,
-    "AGRICULTURE": 1.939
-   }
-  },
-  "viz": {
-   "kind": "corridor",
-   "unit": "MtCO₂e",
-   "series": [
-    {
-     "year": 2018,
-     "observed": 205.857
-    },
-    {
-     "year": 2019,
-     "observed": 212.48
-    },
-    {
-     "year": 2020,
-     "observed": 205.63
-    },
-    {
-     "year": 2021,
-     "observed": 230.365
-    },
-    {
-     "year": 2022,
-     "observed": 246.196
-    },
-    {
-     "year": 2023,
-     "observed": 264.384
-    },
-    {
-     "year": 2024,
-     "observed": 271.229,
-     "forecast": 271.229,
-     "fair": 271.229,
-     "fair_hi": 271.229,
-     "band": [
-      271.229,
-      271.229
-     ]
-    },
-    {
-     "year": 2025,
-     "forecast": 277.498,
-     "band": [
-      258.861,
-      293.788
-     ],
-     "fair": 273.247,
-     "fair_hi": 275.261
-    },
-    {
-     "year": 2026,
-     "forecast": 285.115,
-     "band": [
-      260.949,
-      303.423
-     ],
-     "fair": 275.28,
-     "fair_hi": 279.352
-    },
-    {
-     "year": 2027,
-     "forecast": 291.318,
-     "band": [
-      256.533,
-      315.621
-     ],
-     "fair": 277.328,
-     "fair_hi": 283.504
-    },
-    {
-     "year": 2028,
-     "forecast": 297.864,
-     "band": [
-      267.683,
-      329.252
-     ],
-     "fair": 279.391,
-     "fair_hi": 287.718
-    },
-    {
-     "year": 2029,
-     "forecast": 302.461,
-     "band": [
-      272.611,
-      338.435
-     ],
-     "fair": 281.47,
-     "fair_hi": 291.995
-    }
-   ],
-   "labels": {
-    "fair": "fair-share path (+0.7%/yr)",
-    "fair_hi": "national pace (+1.5%/yr)"
-   }
-  },
-  "how": {
-   "updated": "2026-09-28",
-   "formula": "Fair-share CAGR = national forecast CAGR × min(national per-capita CO₂e ÷ state per-capita CO₂e, 2); excess = forecast_2029 ÷ (CO₂e_2024 × (1 + fair CAGR)^5) − 1",
-   "inputs": "State & national CO₂e 2024; population 2024; reconciled P50 forecast 2029; national CAGR +1.49%/yr",
-   "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50, 5-yr) · Census/MoSPI population"
-  },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-MP",
   "sector": null,
   "type": "WATCHLIST",
   "severity": "warning",
-  "title": "Madhya Pradesh forecast exceeds fair-share path by 7%",
-  "body": "Madhya Pradesh's 2029 forecast (343.6 Mt CO₂e, +2.6%/yr) exceeds its fair-share trajectory (+1.3%/yr) by 7% — driven by power + agriculture.",
-  "title_hi": "मध्य प्रदेश का पूर्वानुमान उचित-हिस्सा पथ से 7% अधिक",
-  "body_hi": "मध्य प्रदेश का 2029 पूर्वानुमान (343.6 Mt CO₂e, +2.6% प्रति वर्ष) उसके उचित-हिस्सा पथ (+1.3% प्रति वर्ष) से 7% अधिक है — मुख्यतः बिजली + कृषि के कारण।",
+  "title": "Madhya Pradesh forecast exceeds fair-share path by 5%",
+  "body": "Madhya Pradesh's 2029 forecast (331.6 Mt CO₂e, +1.8%/yr) exceeds its fair-share trajectory (+0.9%/yr) by 5% — driven by power + agriculture.",
+  "title_hi": "मध्य प्रदेश का पूर्वानुमान उचित-हिस्सा पथ से 5% अधिक",
+  "body_hi": "मध्य प्रदेश का 2029 पूर्वानुमान (331.6 Mt CO₂e, +1.8% प्रति वर्ष) उसके उचित-हिस्सा पथ (+0.9% प्रति वर्ष) से 5% अधिक है — मुख्यतः बिजली + कृषि के कारण।",
   "evidence": {
-   "forecast_mt": 343.5929,
+   "forecast_mt": 331.6361,
    "now_mt": 302.6345,
-   "cagr_pct": 2.5711,
-   "fair_cagr_pct": 1.2545,
-   "national_cagr_pct": 1.4864,
-   "excess_pct": 6.6728,
+   "cagr_pct": 1.8471,
+   "fair_cagr_pct": 0.8613,
+   "national_cagr_pct": 1.0205,
+   "excess_pct": 4.9836,
    "drivers": {
-    "POWER": 28.02,
-    "AGRICULTURE": 3.318,
-    "OTHER": 2.762
+    "POWER": 16.579,
+    "AGRICULTURE": 3.384,
+    "INDUSTRY": 2.633
    }
   },
   "viz": {
@@ -312,88 +187,88 @@
     },
     {
      "year": 2025,
-     "forecast": 310.498,
+     "forecast": 307.474,
      "band": [
-      292.628,
-      326.913
+      291.515,
+      326.98
      ],
-     "fair": 306.431,
-     "fair_hi": 307.133
+     "fair": 305.241,
+     "fair_hi": 305.723
     },
     {
      "year": 2026,
-     "forecast": 320.181,
+     "forecast": 315.605,
      "band": [
-      287.675,
-      340.599
+      290.443,
+      341.392
      ],
-     "fair": 310.275,
-     "fair_hi": 311.698
+     "fair": 307.87,
+     "fair_hi": 308.843
     },
     {
      "year": 2027,
-     "forecast": 330.105,
+     "forecast": 322.117,
      "band": [
-      292.889,
-      346.925
+      293.356,
+      345.831
      ],
-     "fair": 314.168,
-     "fair_hi": 316.331
+     "fair": 310.521,
+     "fair_hi": 311.994
     },
     {
      "year": 2028,
-     "forecast": 339.75,
+     "forecast": 327.566,
      "band": [
-      294.716,
-      366.338
+      300.748,
+      369.523
      ],
-     "fair": 318.109,
-     "fair_hi": 321.033
+     "fair": 313.196,
+     "fair_hi": 315.178
     },
     {
      "year": 2029,
-     "forecast": 343.593,
+     "forecast": 331.636,
      "band": [
-      304.059,
-      382.917
+      301.066,
+      378.422
      ],
-     "fair": 322.1,
-     "fair_hi": 325.805
+     "fair": 315.893,
+     "fair_hi": 318.394
     }
    ],
    "labels": {
-    "fair": "fair-share path (+1.3%/yr)",
-    "fair_hi": "national pace (+1.5%/yr)"
+    "fair": "fair-share path (+0.9%/yr)",
+    "fair_hi": "national pace (+1.0%/yr)"
    }
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Fair-share CAGR = national forecast CAGR × min(national per-capita CO₂e ÷ state per-capita CO₂e, 2); excess = forecast_2029 ÷ (CO₂e_2024 × (1 + fair CAGR)^5) − 1",
-   "inputs": "State & national CO₂e 2024; population 2024; reconciled P50 forecast 2029; national CAGR +1.49%/yr",
+   "inputs": "State & national CO₂e 2024; population 2024; reconciled P50 forecast 2029; national CAGR +1.02%/yr",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50, 5-yr) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
-  "state_code": "IN-KA",
+  "state_code": "IN-MH",
   "sector": null,
   "type": "WATCHLIST",
   "severity": "warning",
-  "title": "Karnataka forecast exceeds fair-share path by 4%",
-  "body": "Karnataka's 2029 forecast (276.7 Mt CO₂e, +1.9%/yr) exceeds its fair-share trajectory (+1.2%/yr) by 4% — driven by industry + power.",
-  "title_hi": "कर्नाटक का पूर्वानुमान उचित-हिस्सा पथ से 4% अधिक",
-  "body_hi": "कर्नाटक का 2029 पूर्वानुमान (276.7 Mt CO₂e, +1.9% प्रति वर्ष) उसके उचित-हिस्सा पथ (+1.2% प्रति वर्ष) से 4% अधिक है — मुख्यतः उद्योग + बिजली के कारण।",
+  "title": "Maharashtra forecast exceeds fair-share path by 3%",
+  "body": "Maharashtra's 2029 forecast (449.1 Mt CO₂e, +1.6%/yr) exceeds its fair-share trajectory (+0.9%/yr) by 3% — driven by power + industry.",
+  "title_hi": "महाराष्ट्र का पूर्वानुमान उचित-हिस्सा पथ से 3% अधिक",
+  "body_hi": "महाराष्ट्र का 2029 पूर्वानुमान (449.1 Mt CO₂e, +1.6% प्रति वर्ष) उसके उचित-हिस्सा पथ (+0.9% प्रति वर्ष) से 3% अधिक है — मुख्यतः बिजली + उद्योग के कारण।",
   "evidence": {
-   "forecast_mt": 276.6974,
-   "now_mt": 251.7701,
-   "cagr_pct": 1.9061,
-   "fair_cagr_pct": 1.1724,
-   "national_cagr_pct": 1.4864,
-   "excess_pct": 3.6789,
+   "forecast_mt": 449.146,
+   "now_mt": 414.7939,
+   "cagr_pct": 1.604,
+   "fair_cagr_pct": 0.9147,
+   "national_cagr_pct": 1.0205,
+   "excess_pct": 3.4626,
    "drivers": {
-    "INDUSTRY": 9.207,
-    "POWER": 5.606,
-    "TRANSPORT": 4.976
+    "POWER": 16.108,
+    "INDUSTRY": 7.628,
+    "TRANSPORT": 3.326
    }
   },
   "viz": {
@@ -402,123 +277,123 @@
    "series": [
     {
      "year": 2018,
-     "observed": 211.388
+     "observed": 370.592
     },
     {
      "year": 2019,
-     "observed": 211.237
+     "observed": 369.366
     },
     {
      "year": 2020,
-     "observed": 199.797
+     "observed": 331.455
     },
     {
      "year": 2021,
-     "observed": 218.173
+     "observed": 348.105
     },
     {
      "year": 2022,
-     "observed": 232.386
+     "observed": 378.278
     },
     {
      "year": 2023,
-     "observed": 245.461
+     "observed": 402.534
     },
     {
      "year": 2024,
-     "observed": 251.77,
-     "forecast": 251.77,
-     "fair": 251.77,
-     "fair_hi": 251.77,
+     "observed": 414.794,
+     "forecast": 414.794,
+     "fair": 414.794,
+     "fair_hi": 414.794,
      "band": [
-      251.77,
-      251.77
+      414.794,
+      414.794
      ]
     },
     {
      "year": 2025,
-     "forecast": 256.947,
+     "forecast": 416.798,
      "band": [
-      245.893,
-      269.555
+      405.292,
+      444.872
      ],
-     "fair": 254.722,
-     "fair_hi": 255.512
+     "fair": 418.588,
+     "fair_hi": 419.027
     },
     {
      "year": 2026,
-     "forecast": 263.257,
+     "forecast": 425.037,
      "band": [
-      239.15,
-      280.329
+      385.755,
+      463.427
      ],
-     "fair": 257.708,
-     "fair_hi": 259.31
+     "fair": 422.417,
+     "fair_hi": 423.303
     },
     {
      "year": 2027,
-     "forecast": 266.487,
+     "forecast": 432.46,
      "band": [
-      246.282,
-      292.027
+      398.228,
+      475.868
      ],
-     "fair": 260.73,
-     "fair_hi": 263.165
+     "fair": 426.28,
+     "fair_hi": 427.622
     },
     {
      "year": 2028,
-     "forecast": 273.571,
+     "forecast": 441.638,
      "band": [
-      255.946,
-      301.547
+      412.855,
+      494.413
      ],
-     "fair": 263.787,
-     "fair_hi": 267.077
+     "fair": 430.18,
+     "fair_hi": 431.986
     },
     {
      "year": 2029,
-     "forecast": 276.697,
+     "forecast": 449.146,
      "band": [
-      258.514,
-      315.293
+      417.509,
+      521.088
      ],
-     "fair": 266.879,
-     "fair_hi": 271.046
+     "fair": 434.114,
+     "fair_hi": 436.394
     }
    ],
    "labels": {
-    "fair": "fair-share path (+1.2%/yr)",
-    "fair_hi": "national pace (+1.5%/yr)"
+    "fair": "fair-share path (+0.9%/yr)",
+    "fair_hi": "national pace (+1.0%/yr)"
    }
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Fair-share CAGR = national forecast CAGR × min(national per-capita CO₂e ÷ state per-capita CO₂e, 2); excess = forecast_2029 ÷ (CO₂e_2024 × (1 + fair CAGR)^5) − 1",
-   "inputs": "State & national CO₂e 2024; population 2024; reconciled P50 forecast 2029; national CAGR +1.49%/yr",
+   "inputs": "State & national CO₂e 2024; population 2024; reconciled P50 forecast 2029; national CAGR +1.02%/yr",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50, 5-yr) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
-  "state_code": "IN-RJ",
+  "state_code": "IN-OD",
   "sector": null,
   "type": "WATCHLIST",
   "severity": "warning",
-  "title": "Rajasthan forecast exceeds fair-share path by 2%",
-  "body": "Rajasthan's 2029 forecast (249.4 Mt CO₂e, +2.0%/yr) exceeds its fair-share trajectory (+1.6%/yr) by 2% — driven by power + industry.",
-  "title_hi": "राजस्थान का पूर्वानुमान उचित-हिस्सा पथ से 2% अधिक",
-  "body_hi": "राजस्थान का 2029 पूर्वानुमान (249.4 Mt CO₂e, +2.0% प्रति वर्ष) उसके उचित-हिस्सा पथ (+1.6% प्रति वर्ष) से 2% अधिक है — मुख्यतः बिजली + उद्योग के कारण।",
+  "title": "Odisha forecast exceeds fair-share path by 3%",
+  "body": "Odisha's 2029 forecast (285.4 Mt CO₂e, +1.0%/yr) exceeds its fair-share trajectory (+0.5%/yr) by 3% — driven by industry + agriculture.",
+  "title_hi": "ओडिशा का पूर्वानुमान उचित-हिस्सा पथ से 3% अधिक",
+  "body_hi": "ओडिशा का 2029 पूर्वानुमान (285.4 Mt CO₂e, +1.0% प्रति वर्ष) उसके उचित-हिस्सा पथ (+0.5% प्रति वर्ष) से 3% अधिक है — मुख्यतः उद्योग + कृषि के कारण।",
   "evidence": {
-   "forecast_mt": 249.445,
-   "now_mt": 225.6486,
-   "cagr_pct": 2.0254,
-   "fair_cagr_pct": 1.5728,
-   "national_cagr_pct": 1.4864,
-   "excess_pct": 2.248,
+   "forecast_mt": 285.4477,
+   "now_mt": 271.2289,
+   "cagr_pct": 1.0272,
+   "fair_cagr_pct": 0.5108,
+   "national_cagr_pct": 1.0205,
+   "excess_pct": 2.5953,
    "drivers": {
-    "POWER": 9.124,
-    "INDUSTRY": 4.135,
-    "TRANSPORT": 3.792
+    "INDUSTRY": 8.447,
+    "AGRICULTURE": 1.644,
+    "POWER": 1.48
    }
   },
   "viz": {
@@ -527,102 +402,227 @@
    "series": [
     {
      "year": 2018,
-     "observed": 190.616
+     "observed": 205.857
     },
     {
      "year": 2019,
-     "observed": 194.571
+     "observed": 212.48
     },
     {
      "year": 2020,
-     "observed": 185.34
+     "observed": 205.63
     },
     {
      "year": 2021,
-     "observed": 201.043
+     "observed": 230.365
     },
     {
      "year": 2022,
-     "observed": 212.308
+     "observed": 246.196
     },
     {
      "year": 2023,
-     "observed": 221.343
+     "observed": 264.384
     },
     {
      "year": 2024,
-     "observed": 225.649,
-     "forecast": 225.649,
-     "fair": 225.649,
-     "fair_hi": 225.649,
+     "observed": 271.229,
+     "forecast": 271.229,
+     "fair": 271.229,
+     "fair_hi": 271.229,
      "band": [
-      225.649,
-      225.649
+      271.229,
+      271.229
      ]
     },
     {
      "year": 2025,
-     "forecast": 231.688,
+     "forecast": 274.501,
      "band": [
-      220.7,
-      241.249
+      258.181,
+      293.214
      ],
-     "fair": 229.198,
-     "fair_hi": 229.198
+     "fair": 272.614,
+     "fair_hi": 273.997
     },
     {
      "year": 2026,
-     "forecast": 236.208,
+     "forecast": 282.733,
      "band": [
-      217.218,
-      251.867
+      260.321,
+      304.4
      ],
-     "fair": 232.803,
-     "fair_hi": 232.803
+     "fair": 274.007,
+     "fair_hi": 276.793
     },
     {
      "year": 2027,
-     "forecast": 241.645,
+     "forecast": 284.366,
      "band": [
-      222.921,
-      256.066
+      260.026,
+      312.964
      ],
-     "fair": 236.464,
-     "fair_hi": 236.464
+     "fair": 275.406,
+     "fair_hi": 279.617
     },
     {
      "year": 2028,
-     "forecast": 245.93,
+     "forecast": 285.993,
      "band": [
-      227.617,
-      262.825
+      266.861,
+      329.826
      ],
-     "fair": 240.183,
-     "fair_hi": 240.183
+     "fair": 276.813,
+     "fair_hi": 282.471
     },
     {
      "year": 2029,
-     "forecast": 249.445,
+     "forecast": 285.448,
      "band": [
-      231.214,
-      273.331
+      273.004,
+      341.677
      ],
-     "fair": 243.961,
-     "fair_hi": 243.961
+     "fair": 278.227,
+     "fair_hi": 285.353
     }
    ],
    "labels": {
-    "fair": "fair-share path (+1.6%/yr)",
-    "fair_hi": "national pace (+1.5%/yr)"
+    "fair": "fair-share path (+0.5%/yr)",
+    "fair_hi": "national pace (+1.0%/yr)"
    }
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Fair-share CAGR = national forecast CAGR × min(national per-capita CO₂e ÷ state per-capita CO₂e, 2); excess = forecast_2029 ÷ (CO₂e_2024 × (1 + fair CAGR)^5) − 1",
-   "inputs": "State & national CO₂e 2024; population 2024; reconciled P50 forecast 2029; national CAGR +1.49%/yr",
+   "inputs": "State & national CO₂e 2024; population 2024; reconciled P50 forecast 2029; national CAGR +1.02%/yr",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50, 5-yr) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
+ },
+ {
+  "state_code": "IN-TS",
+  "sector": null,
+  "type": "WATCHLIST",
+  "severity": "warning",
+  "title": "Telangana forecast exceeds fair-share path by 2%",
+  "body": "Telangana's 2029 forecast (185.6 Mt CO₂e, +1.0%/yr) exceeds its fair-share trajectory (+0.6%/yr) by 2% — driven by power + industry.",
+  "title_hi": "तेलंगाना का पूर्वानुमान उचित-हिस्सा पथ से 2% अधिक",
+  "body_hi": "तेलंगाना का 2029 पूर्वानुमान (185.6 Mt CO₂e, +1.0% प्रति वर्ष) उसके उचित-हिस्सा पथ (+0.6% प्रति वर्ष) से 2% अधिक है — मुख्यतः बिजली + उद्योग के कारण।",
+  "evidence": {
+   "forecast_mt": 185.5513,
+   "now_mt": 176.4625,
+   "cagr_pct": 1.0095,
+   "fair_cagr_pct": 0.6452,
+   "national_cagr_pct": 1.0205,
+   "excess_pct": 1.8228,
+   "drivers": {
+    "POWER": 4.664,
+    "INDUSTRY": 1.693,
+    "TRANSPORT": 1.093
+   }
+  },
+  "viz": {
+   "kind": "corridor",
+   "unit": "MtCO₂e",
+   "series": [
+    {
+     "year": 2018,
+     "observed": 127.993
+    },
+    {
+     "year": 2019,
+     "observed": 125.79
+    },
+    {
+     "year": 2020,
+     "observed": 127.594
+    },
+    {
+     "year": 2021,
+     "observed": 135.183
+    },
+    {
+     "year": 2022,
+     "observed": 145.018
+    },
+    {
+     "year": 2023,
+     "observed": 156.536
+    },
+    {
+     "year": 2024,
+     "observed": 176.463,
+     "forecast": 176.463,
+     "fair": 176.463,
+     "fair_hi": 176.463,
+     "band": [
+      176.463,
+      176.463
+     ]
+    },
+    {
+     "year": 2025,
+     "forecast": 177.181,
+     "band": [
+      169.09,
+      191.772
+     ],
+     "fair": 177.601,
+     "fair_hi": 178.263
+    },
+    {
+     "year": 2026,
+     "forecast": 180.481,
+     "band": [
+      163.706,
+      202.211
+     ],
+     "fair": 178.747,
+     "fair_hi": 180.082
+    },
+    {
+     "year": 2027,
+     "forecast": 180.15,
+     "band": [
+      165.014,
+      199.387
+     ],
+     "fair": 179.9,
+     "fair_hi": 181.92
+    },
+    {
+     "year": 2028,
+     "forecast": 182.325,
+     "band": [
+      169.995,
+      205.351
+     ],
+     "fair": 181.061,
+     "fair_hi": 183.776
+    },
+    {
+     "year": 2029,
+     "forecast": 185.551,
+     "band": [
+      165.347,
+      209.286
+     ],
+     "fair": 182.23,
+     "fair_hi": 185.652
+    }
+   ],
+   "labels": {
+    "fair": "fair-share path (+0.6%/yr)",
+    "fair_hi": "national pace (+1.0%/yr)"
+   }
+  },
+  "how": {
+   "updated": "2026-12-09",
+   "formula": "Fair-share CAGR = national forecast CAGR × min(national per-capita CO₂e ÷ state per-capita CO₂e, 2); excess = forecast_2029 ÷ (CO₂e_2024 × (1 + fair CAGR)^5) − 1",
+   "inputs": "State & national CO₂e 2024; population 2024; reconciled P50 forecast 2029; national CAGR +1.02%/yr",
+   "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50, 5-yr) · Census/MoSPI population"
+  },
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-TS",
@@ -689,12 +689,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "z = (growth_latest − mean(growth over prior 5 yrs)) ÷ max(sd(growth over prior 5 yrs), 1 pp); growth = CO₂e_t ÷ CO₂e_(t−1) − 1",
    "inputs": "Telangana power CO₂e 2018–2024; flagged when |z| ≥ 2 (≥ 3 = warning); sector ≥ 1 Mt",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-UP",
@@ -761,12 +761,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "z = (growth_latest − mean(growth over prior 5 yrs)) ÷ max(sd(growth over prior 5 yrs), 1 pp); growth = CO₂e_t ÷ CO₂e_(t−1) − 1",
    "inputs": "Uttar Pradesh power CO₂e 2018–2024; flagged when |z| ≥ 2 (≥ 3 = warning); sector ≥ 1 Mt",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-CG",
@@ -884,12 +884,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Industrial intensity = industry CO₂e (Mt) ÷ real GSDP (₹ lakh crore, 2011-12 prices)",
    "inputs": "2024; states with ≥ 1 Mt in the sector and ≥ 2 M people; 'high-GSDP' = top third by real GSDP",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP · Census population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-KA",
@@ -1015,12 +1015,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Per-capita transport = transport CO₂e (t) ÷ population",
    "inputs": "2024; states with ≥ 1 Mt in the sector and ≥ 2 M people; 'high-GSDP' = top third by real GSDP",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP · Census population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-AP",
@@ -1142,12 +1142,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Agricultural intensity = agriculture CO₂e (Mt) ÷ real GSDP (₹ lakh crore)",
    "inputs": "2024; states with ≥ 1 Mt in the sector and ≥ 2 M people; 'high-GSDP' = top third by real GSDP",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP · Census population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-WB",
@@ -1204,12 +1204,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Absolute decoupling year: GSDP_t > GSDP_(t−1) AND CO₂e_t < CO₂e_(t−1); streak counted back from the latest year. Index_t = value_t ÷ value_2019 × 100",
    "inputs": "Real GSDP (2011-12 ₹, MoSPI; imputed years excluded) and power CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-UP",
@@ -1327,12 +1327,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Industrial intensity = industry CO₂e (Mt) ÷ real GSDP (₹ lakh crore, 2011-12 prices)",
    "inputs": "2024; states with ≥ 1 Mt in the sector and ≥ 2 M people; 'high-GSDP' = top third by real GSDP",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP · Census population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-WB",
@@ -1458,12 +1458,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Per-capita transport = transport CO₂e (t) ÷ population",
    "inputs": "2024; states with ≥ 1 Mt in the sector and ≥ 2 M people; 'high-GSDP' = top third by real GSDP",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP · Census population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-TN",
@@ -1585,12 +1585,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Agricultural intensity = agriculture CO₂e (Mt) ÷ real GSDP (₹ lakh crore)",
    "inputs": "2024; states with ≥ 1 Mt in the sector and ≥ 2 M people; 'high-GSDP' = top third by real GSDP",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP · Census population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-AN",
@@ -1598,14 +1598,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Andaman and Nicobar Islands' forecast",
-  "body": "Top 3 sector drivers of Andaman and Nicobar Islands' 2024→2029 forecast change: transport (+74 kt), power (+23 kt), agriculture (+8 kt).",
+  "body": "Top 3 sector drivers of Andaman and Nicobar Islands' 2024→2029 forecast change: transport (+67 kt), power (+26 kt), buildings (+4 kt).",
   "title_hi": "अंडमान और निकोबार द्वीपसमूह के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच अंडमान और निकोबार द्वीपसमूह के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+74 kt), बिजली (+23 kt), कृषि (+8 kt)।",
+  "body_hi": "2024→2029 के बीच अंडमान और निकोबार द्वीपसमूह के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+67 kt), बिजली (+26 kt), भवन (+4 kt)।",
   "evidence": {
    "changes_mt": {
-    "TRANSPORT": 0.074,
-    "POWER": 0.023,
-    "AGRICULTURE": 0.008
+    "TRANSPORT": 0.067,
+    "POWER": 0.026,
+    "BUILDINGS": 0.004
    },
    "from": 2024,
    "to": 2029
@@ -1621,11 +1621,11 @@
     },
     {
      "name": "POWER",
-     "value": 0.023
+     "value": 0.026
     },
     {
      "name": "TRANSPORT",
-     "value": 0.074
+     "value": 0.067
     },
     {
      "name": "INDUSTRY",
@@ -1633,15 +1633,15 @@
     },
     {
      "name": "BUILDINGS",
-     "value": 0.002
+     "value": 0.004
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.008
+     "value": 0.002
     },
     {
      "name": "WASTE",
-     "value": 0.0
+     "value": 0.001
     },
     {
      "name": "OTHER",
@@ -1649,18 +1649,18 @@
     },
     {
      "name": "2029",
-     "value": 1.18,
+     "value": 1.171,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-AP",
@@ -1668,14 +1668,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Andhra Pradesh's forecast",
-  "body": "Top 3 sector drivers of Andhra Pradesh's 2024→2029 forecast change: industry (+6.3 Mt), power (+3.9 Mt), agriculture (−3.7 Mt).",
+  "body": "Top 3 sector drivers of Andhra Pradesh's 2024→2029 forecast change: industry (+6.0 Mt), agriculture (−5.3 Mt), power (+3.4 Mt).",
   "title_hi": "आंध्र प्रदेश के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच आंध्र प्रदेश के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: उद्योग (+6.3 Mt), बिजली (+3.9 Mt), कृषि (−3.7 Mt)।",
+  "body_hi": "2024→2029 के बीच आंध्र प्रदेश के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: उद्योग (+6.0 Mt), कृषि (−5.3 Mt), बिजली (+3.4 Mt)।",
   "evidence": {
    "changes_mt": {
-    "INDUSTRY": 6.305,
-    "POWER": 3.927,
-    "AGRICULTURE": -3.668
+    "INDUSTRY": 6.003,
+    "AGRICULTURE": -5.312,
+    "POWER": 3.362
    },
    "from": 2024,
    "to": 2029
@@ -1691,46 +1691,46 @@
     },
     {
      "name": "POWER",
-     "value": 3.927
+     "value": 3.362
     },
     {
      "name": "TRANSPORT",
-     "value": 1.498
+     "value": 1.448
     },
     {
      "name": "INDUSTRY",
-     "value": 6.305
+     "value": 6.003
     },
     {
      "name": "BUILDINGS",
-     "value": 0.723
+     "value": 0.709
     },
     {
      "name": "AGRICULTURE",
-     "value": -3.668
+     "value": -5.312
     },
     {
      "name": "WASTE",
-     "value": 0.489
+     "value": 0.487
     },
     {
      "name": "OTHER",
-     "value": 0.326
+     "value": 0.305
     },
     {
      "name": "2029",
-     "value": 285.432,
+     "value": 282.833,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-AR",
@@ -1738,14 +1738,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Arunachal Pradesh's forecast",
-  "body": "Top 3 sector drivers of Arunachal Pradesh's 2024→2029 forecast change: transport (+175 kt), agriculture (+130 kt), other (+90 kt).",
+  "body": "Top 3 sector drivers of Arunachal Pradesh's 2024→2029 forecast change: transport (+154 kt), agriculture (+90 kt), buildings (+49 kt).",
   "title_hi": "अरुणाचल प्रदेश के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच अरुणाचल प्रदेश के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+175 kt), कृषि (+130 kt), अन्य (+90 kt)।",
+  "body_hi": "2024→2029 के बीच अरुणाचल प्रदेश के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+154 kt), कृषि (+90 kt), भवन (+49 kt)।",
   "evidence": {
    "changes_mt": {
-    "TRANSPORT": 0.175,
-    "AGRICULTURE": 0.13,
-    "OTHER": 0.09
+    "TRANSPORT": 0.154,
+    "AGRICULTURE": 0.09,
+    "BUILDINGS": 0.049
    },
    "from": 2024,
    "to": 2029
@@ -1761,46 +1761,46 @@
     },
     {
      "name": "POWER",
-     "value": 0.001
-    },
-    {
-     "name": "TRANSPORT",
-     "value": 0.175
-    },
-    {
-     "name": "INDUSTRY",
-     "value": 0.002
-    },
-    {
-     "name": "BUILDINGS",
-     "value": 0.057
-    },
-    {
-     "name": "AGRICULTURE",
-     "value": 0.13
-    },
-    {
-     "name": "WASTE",
      "value": 0.0
     },
     {
-     "name": "OTHER",
+     "name": "TRANSPORT",
+     "value": 0.154
+    },
+    {
+     "name": "INDUSTRY",
+     "value": 0.001
+    },
+    {
+     "name": "BUILDINGS",
+     "value": 0.049
+    },
+    {
+     "name": "AGRICULTURE",
      "value": 0.09
     },
     {
+     "name": "WASTE",
+     "value": 0.001
+    },
+    {
+     "name": "OTHER",
+     "value": 0.046
+    },
+    {
      "name": "2029",
-     "value": 5.538,
+     "value": 5.424,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-AS",
@@ -1808,14 +1808,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Assam's forecast",
-  "body": "Top 3 sector drivers of Assam's 2024→2029 forecast change: agriculture (+972 kt), power (+860 kt), industry (+811 kt).",
+  "body": "Top 3 sector drivers of Assam's 2024→2029 forecast change: agriculture (+1.1 Mt), industry (+898 kt), transport (+476 kt).",
   "title_hi": "असम के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच असम के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: कृषि (+972 kt), बिजली (+860 kt), उद्योग (+811 kt)।",
+  "body_hi": "2024→2029 के बीच असम के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: कृषि (+1.1 Mt), उद्योग (+898 kt), परिवहन (+476 kt)।",
   "evidence": {
    "changes_mt": {
-    "AGRICULTURE": 0.972,
-    "POWER": 0.86,
-    "INDUSTRY": 0.811
+    "AGRICULTURE": 1.055,
+    "INDUSTRY": 0.898,
+    "TRANSPORT": 0.476
    },
    "from": 2024,
    "to": 2029
@@ -1831,46 +1831,46 @@
     },
     {
      "name": "POWER",
-     "value": 0.86
+     "value": -0.133
     },
     {
      "name": "TRANSPORT",
-     "value": 0.484
+     "value": 0.476
     },
     {
      "name": "INDUSTRY",
-     "value": 0.811
+     "value": 0.898
     },
     {
      "name": "BUILDINGS",
-     "value": 0.453
+     "value": 0.47
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.972
+     "value": 1.055
     },
     {
      "name": "WASTE",
-     "value": 0.033
+     "value": 0.04
     },
     {
      "name": "OTHER",
-     "value": 0.391
+     "value": 0.407
     },
     {
      "name": "2029",
-     "value": 65.13,
+     "value": 64.341,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-BR",
@@ -1878,14 +1878,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Bihar's forecast",
-  "body": "Top 3 sector drivers of Bihar's 2024→2029 forecast change: power (+3.4 Mt), agriculture (+2.4 Mt), buildings (+1.8 Mt).",
+  "body": "Top 3 sector drivers of Bihar's 2024→2029 forecast change: power (+3.0 Mt), agriculture (+2.2 Mt), buildings (+1.7 Mt).",
   "title_hi": "बिहार के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच बिहार के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+3.4 Mt), कृषि (+2.4 Mt), भवन (+1.8 Mt)।",
+  "body_hi": "2024→2029 के बीच बिहार के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+3.0 Mt), कृषि (+2.2 Mt), भवन (+1.7 Mt)।",
   "evidence": {
    "changes_mt": {
-    "POWER": 3.386,
-    "AGRICULTURE": 2.361,
-    "BUILDINGS": 1.826
+    "POWER": 3.031,
+    "AGRICULTURE": 2.202,
+    "BUILDINGS": 1.689
    },
    "from": 2024,
    "to": 2029
@@ -1901,61 +1901,61 @@
     },
     {
      "name": "POWER",
-     "value": 3.386
+     "value": 3.031
     },
     {
      "name": "TRANSPORT",
-     "value": 1.0
+     "value": 1.092
     },
     {
      "name": "INDUSTRY",
-     "value": 0.461
+     "value": 0.465
     },
     {
      "name": "BUILDINGS",
-     "value": 1.826
+     "value": 1.689
     },
     {
      "name": "AGRICULTURE",
-     "value": 2.361
+     "value": 2.202
     },
     {
      "name": "WASTE",
-     "value": 0.172
+     "value": 0.173
     },
     {
      "name": "OTHER",
-     "value": 0.217
+     "value": 0.22
     },
     {
      "name": "2029",
-     "value": 156.955,
+     "value": 156.405,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-CG",
-  "sector": "POWER",
+  "sector": "INDUSTRY",
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Chhattisgarh's forecast",
-  "body": "Top 3 sector drivers of Chhattisgarh's 2024→2029 forecast change: power (+28.7 Mt), industry (+15.9 Mt), other (+2.4 Mt).",
+  "body": "Top 3 sector drivers of Chhattisgarh's 2024→2029 forecast change: industry (+12.2 Mt), power (+8.6 Mt), agriculture (+1.2 Mt).",
   "title_hi": "छत्तीसगढ़ के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच छत्तीसगढ़ के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+28.7 Mt), उद्योग (+15.9 Mt), अन्य (+2.4 Mt)।",
+  "body_hi": "2024→2029 के बीच छत्तीसगढ़ के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: उद्योग (+12.2 Mt), बिजली (+8.6 Mt), कृषि (+1.2 Mt)।",
   "evidence": {
    "changes_mt": {
-    "POWER": 28.702,
-    "INDUSTRY": 15.902,
-    "OTHER": 2.413
+    "INDUSTRY": 12.151,
+    "POWER": 8.588,
+    "AGRICULTURE": 1.153
    },
    "from": 2024,
    "to": 2029
@@ -1971,61 +1971,61 @@
     },
     {
      "name": "POWER",
-     "value": 28.702
+     "value": 8.588
     },
     {
      "name": "TRANSPORT",
-     "value": 0.781
+     "value": 0.728
     },
     {
      "name": "INDUSTRY",
-     "value": 15.902
+     "value": 12.151
     },
     {
      "name": "BUILDINGS",
-     "value": 0.663
+     "value": 0.614
     },
     {
      "name": "AGRICULTURE",
-     "value": 1.259
+     "value": 1.153
     },
     {
      "name": "WASTE",
-     "value": 0.317
+     "value": 0.311
     },
     {
      "name": "OTHER",
-     "value": 2.413
+     "value": 1.06
     },
     {
      "name": "2029",
-     "value": 341.795,
+     "value": 316.364,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-CH",
-  "sector": "TRANSPORT",
+  "sector": "INDUSTRY",
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Chandigarh's forecast",
-  "body": "Top 3 sector drivers of Chandigarh's 2024→2029 forecast change: transport (+48 kt), buildings (+17 kt), waste (+5 kt).",
+  "body": "Top 3 sector drivers of Chandigarh's 2024→2029 forecast change: industry (−39 kt), transport (+38 kt), buildings (+10 kt).",
   "title_hi": "चंडीगढ़ के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच चंडीगढ़ के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+48 kt), भवन (+17 kt), अपशिष्ट (+5 kt)।",
+  "body_hi": "2024→2029 के बीच चंडीगढ़ के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: उद्योग (−39 kt), परिवहन (+38 kt), भवन (+10 kt)।",
   "evidence": {
    "changes_mt": {
-    "TRANSPORT": 0.048,
-    "BUILDINGS": 0.017,
-    "WASTE": 0.005
+    "INDUSTRY": -0.039,
+    "TRANSPORT": 0.038,
+    "BUILDINGS": 0.01
    },
    "from": 2024,
    "to": 2029
@@ -2045,15 +2045,15 @@
     },
     {
      "name": "TRANSPORT",
-     "value": 0.048
+     "value": 0.038
     },
     {
      "name": "INDUSTRY",
-     "value": 0.0
+     "value": -0.039
     },
     {
      "name": "BUILDINGS",
-     "value": 0.017
+     "value": 0.01
     },
     {
      "name": "AGRICULTURE",
@@ -2061,7 +2061,7 @@
     },
     {
      "name": "WASTE",
-     "value": 0.005
+     "value": 0.003
     },
     {
      "name": "OTHER",
@@ -2069,33 +2069,33 @@
     },
     {
      "name": "2029",
-     "value": 1.213,
+     "value": 1.156,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-DH",
-  "sector": "WASTE",
+  "sector": "INDUSTRY",
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Dadra and Nagar Haveli and Daman and Diu's forecast",
-  "body": "Top 3 sector drivers of Dadra and Nagar Haveli and Daman and Diu's 2024→2029 forecast change: waste (+37 kt), transport (+16 kt), industry (−13 kt).",
+  "body": "Top 3 sector drivers of Dadra and Nagar Haveli and Daman and Diu's 2024→2029 forecast change: industry (−119 kt), waste (+46 kt), transport (+17 kt).",
   "title_hi": "दादरा और नगर हवेली और दमन और दीव के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच दादरा और नगर हवेली और दमन और दीव के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: अपशिष्ट (+37 kt), परिवहन (+16 kt), उद्योग (−13 kt)।",
+  "body_hi": "2024→2029 के बीच दादरा और नगर हवेली और दमन और दीव के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: उद्योग (−119 kt), अपशिष्ट (+46 kt), परिवहन (+17 kt)।",
   "evidence": {
    "changes_mt": {
-    "WASTE": 0.037,
-    "TRANSPORT": 0.016,
-    "INDUSTRY": -0.013
+    "INDUSTRY": -0.119,
+    "WASTE": 0.046,
+    "TRANSPORT": 0.017
    },
    "from": 2024,
    "to": 2029
@@ -2115,11 +2115,11 @@
     },
     {
      "name": "TRANSPORT",
-     "value": 0.016
+     "value": 0.017
     },
     {
      "name": "INDUSTRY",
-     "value": -0.013
+     "value": -0.119
     },
     {
      "name": "BUILDINGS",
@@ -2127,30 +2127,30 @@
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.004
+     "value": 0.006
     },
     {
      "name": "WASTE",
-     "value": 0.037
+     "value": 0.046
     },
     {
      "name": "OTHER",
-     "value": -0.001
+     "value": -0.002
     },
     {
      "name": "2029",
-     "value": 2.018,
+     "value": 1.922,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-DL",
@@ -2158,14 +2158,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Delhi's forecast",
-  "body": "Top 3 sector drivers of Delhi's 2024→2029 forecast change: power (−836 kt), transport (+342 kt), buildings (+167 kt).",
+  "body": "Top 3 sector drivers of Delhi's 2024→2029 forecast change: power (−718 kt), transport (+346 kt), buildings (+168 kt).",
   "title_hi": "दिल्ली के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच दिल्ली के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (−836 kt), परिवहन (+342 kt), भवन (+167 kt)।",
+  "body_hi": "2024→2029 के बीच दिल्ली के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (−718 kt), परिवहन (+346 kt), भवन (+168 kt)।",
   "evidence": {
    "changes_mt": {
-    "POWER": -0.836,
-    "TRANSPORT": 0.342,
-    "BUILDINGS": 0.167
+    "POWER": -0.718,
+    "TRANSPORT": 0.346,
+    "BUILDINGS": 0.168
    },
    "from": 2024,
    "to": 2029
@@ -2181,46 +2181,46 @@
     },
     {
      "name": "POWER",
-     "value": -0.836
+     "value": -0.718
     },
     {
      "name": "TRANSPORT",
-     "value": 0.342
+     "value": 0.346
     },
     {
      "name": "INDUSTRY",
-     "value": 0.057
+     "value": 0.141
     },
     {
      "name": "BUILDINGS",
-     "value": 0.167
+     "value": 0.168
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.014
+     "value": 0.012
     },
     {
      "name": "WASTE",
-     "value": 0.059
+     "value": 0.067
     },
     {
      "name": "OTHER",
-     "value": 0.018
+     "value": 0.029
     },
     {
      "name": "2029",
-     "value": 18.348,
+     "value": 18.571,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-GA",
@@ -2228,14 +2228,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Goa's forecast",
-  "body": "Top 3 sector drivers of Goa's 2024→2029 forecast change: transport (+57 kt), industry (+26 kt), agriculture (+18 kt).",
+  "body": "Top 3 sector drivers of Goa's 2024→2029 forecast change: transport (+51 kt), industry (−30 kt), waste (+16 kt).",
   "title_hi": "गोवा के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच गोवा के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+57 kt), उद्योग (+26 kt), कृषि (+18 kt)।",
+  "body_hi": "2024→2029 के बीच गोवा के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+51 kt), उद्योग (−30 kt), अपशिष्ट (+16 kt)।",
   "evidence": {
    "changes_mt": {
-    "TRANSPORT": 0.057,
-    "INDUSTRY": 0.026,
-    "AGRICULTURE": 0.018
+    "TRANSPORT": 0.051,
+    "INDUSTRY": -0.03,
+    "WASTE": 0.016
    },
    "from": 2024,
    "to": 2029
@@ -2255,57 +2255,57 @@
     },
     {
      "name": "TRANSPORT",
-     "value": 0.057
+     "value": 0.051
     },
     {
      "name": "INDUSTRY",
-     "value": 0.026
+     "value": -0.03
     },
     {
      "name": "BUILDINGS",
-     "value": 0.008
+     "value": 0.014
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.018
+     "value": 0.014
     },
     {
      "name": "WASTE",
-     "value": 0.008
+     "value": 0.016
     },
     {
      "name": "OTHER",
-     "value": -0.002
+     "value": 0.002
     },
     {
      "name": "2029",
-     "value": 2.884,
+     "value": 2.836,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-GJ",
-  "sector": "INDUSTRY",
+  "sector": "POWER",
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Gujarat's forecast",
-  "body": "Top 3 sector drivers of Gujarat's 2024→2029 forecast change: industry (+9.3 Mt), waste (+2.5 Mt), transport (+1.9 Mt).",
+  "body": "Top 3 sector drivers of Gujarat's 2024→2029 forecast change: power (−10.9 Mt), industry (+9.2 Mt), waste (+2.5 Mt).",
   "title_hi": "गुजरात के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच गुजरात के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: उद्योग (+9.3 Mt), अपशिष्ट (+2.5 Mt), परिवहन (+1.9 Mt)।",
+  "body_hi": "2024→2029 के बीच गुजरात के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (−10.9 Mt), उद्योग (+9.2 Mt), अपशिष्ट (+2.5 Mt)।",
   "evidence": {
    "changes_mt": {
-    "INDUSTRY": 9.273,
-    "WASTE": 2.539,
-    "TRANSPORT": 1.933
+    "POWER": -10.851,
+    "INDUSTRY": 9.234,
+    "WASTE": 2.524
    },
    "from": 2024,
    "to": 2029
@@ -2321,61 +2321,61 @@
     },
     {
      "name": "POWER",
-     "value": -1.857
+     "value": -10.851
     },
     {
      "name": "TRANSPORT",
-     "value": 1.933
+     "value": 1.943
     },
     {
      "name": "INDUSTRY",
-     "value": 9.273
+     "value": 9.234
     },
     {
      "name": "BUILDINGS",
-     "value": 1.124
+     "value": 1.163
     },
     {
      "name": "AGRICULTURE",
-     "value": 1.824
+     "value": 1.835
     },
     {
      "name": "WASTE",
-     "value": 2.539
+     "value": 2.524
     },
     {
      "name": "OTHER",
-     "value": 0.263
+     "value": 0.228
     },
     {
      "name": "2029",
-     "value": 327.622,
+     "value": 318.599,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-HP",
-  "sector": "INDUSTRY",
+  "sector": "TRANSPORT",
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Himachal Pradesh's forecast",
-  "body": "Top 3 sector drivers of Himachal Pradesh's 2024→2029 forecast change: industry (+700 kt), transport (+437 kt), agriculture (+268 kt).",
+  "body": "Top 3 sector drivers of Himachal Pradesh's 2024→2029 forecast change: transport (+404 kt), agriculture (+261 kt), industry (−167 kt).",
   "title_hi": "हिमाचल प्रदेश के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच हिमाचल प्रदेश के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: उद्योग (+700 kt), परिवहन (+437 kt), कृषि (+268 kt)।",
+  "body_hi": "2024→2029 के बीच हिमाचल प्रदेश के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+404 kt), कृषि (+261 kt), उद्योग (−167 kt)।",
   "evidence": {
    "changes_mt": {
-    "INDUSTRY": 0.7,
-    "TRANSPORT": 0.437,
-    "AGRICULTURE": 0.268
+    "TRANSPORT": 0.404,
+    "AGRICULTURE": 0.261,
+    "INDUSTRY": -0.167
    },
    "from": 2024,
    "to": 2029
@@ -2395,42 +2395,42 @@
     },
     {
      "name": "TRANSPORT",
-     "value": 0.437
+     "value": 0.404
     },
     {
      "name": "INDUSTRY",
-     "value": 0.7
+     "value": -0.167
     },
     {
      "name": "BUILDINGS",
-     "value": 0.119
+     "value": 0.106
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.268
+     "value": 0.261
     },
     {
      "name": "WASTE",
-     "value": 0.076
+     "value": 0.094
     },
     {
      "name": "OTHER",
-     "value": 0.082
+     "value": 0.079
     },
     {
      "name": "2029",
-     "value": 27.283,
+     "value": 26.38,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-HR",
@@ -2438,14 +2438,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Haryana's forecast",
-  "body": "Top 3 sector drivers of Haryana's 2024→2029 forecast change: power (−3.0 Mt), industry (+1.7 Mt), transport (+1.1 Mt).",
+  "body": "Top 3 sector drivers of Haryana's 2024→2029 forecast change: power (−3.5 Mt), industry (+1.6 Mt), transport (+1.2 Mt).",
   "title_hi": "हरियाणा के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच हरियाणा के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (−3.0 Mt), उद्योग (+1.7 Mt), परिवहन (+1.1 Mt)।",
+  "body_hi": "2024→2029 के बीच हरियाणा के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (−3.5 Mt), उद्योग (+1.6 Mt), परिवहन (+1.2 Mt)।",
   "evidence": {
    "changes_mt": {
-    "POWER": -3.033,
-    "INDUSTRY": 1.725,
-    "TRANSPORT": 1.128
+    "POWER": -3.461,
+    "INDUSTRY": 1.573,
+    "TRANSPORT": 1.155
    },
    "from": 2024,
    "to": 2029
@@ -2461,61 +2461,61 @@
     },
     {
      "name": "POWER",
-     "value": -3.033
+     "value": -3.461
     },
     {
      "name": "TRANSPORT",
-     "value": 1.128
+     "value": 1.155
     },
     {
      "name": "INDUSTRY",
-     "value": 1.725
+     "value": 1.573
     },
     {
      "name": "BUILDINGS",
-     "value": 0.602
+     "value": 0.569
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.965
+     "value": 0.988
     },
     {
      "name": "WASTE",
-     "value": 0.772
+     "value": 0.763
     },
     {
      "name": "OTHER",
-     "value": 0.231
+     "value": 0.228
     },
     {
      "name": "2029",
-     "value": 96.284,
+     "value": 95.71,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-JH",
-  "sector": "INDUSTRY",
+  "sector": "OTHER",
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Jharkhand's forecast",
-  "body": "Top 3 sector drivers of Jharkhand's 2024→2029 forecast change: industry (+3.2 Mt), power (−3.1 Mt), other (−2.7 Mt).",
+  "body": "Top 3 sector drivers of Jharkhand's 2024→2029 forecast change: other (−4.0 Mt), power (−3.3 Mt), industry (+3.0 Mt).",
   "title_hi": "झारखंड के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच झारखंड के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: उद्योग (+3.2 Mt), बिजली (−3.1 Mt), अन्य (−2.7 Mt)।",
+  "body_hi": "2024→2029 के बीच झारखंड के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: अन्य (−4.0 Mt), बिजली (−3.3 Mt), उद्योग (+3.0 Mt)।",
   "evidence": {
    "changes_mt": {
-    "INDUSTRY": 3.191,
-    "POWER": -3.12,
-    "OTHER": -2.693
+    "OTHER": -4.036,
+    "POWER": -3.34,
+    "INDUSTRY": 3.023
    },
    "from": 2024,
    "to": 2029
@@ -2531,61 +2531,61 @@
     },
     {
      "name": "POWER",
-     "value": -3.12
+     "value": -3.34
     },
     {
      "name": "TRANSPORT",
-     "value": 0.679
+     "value": 0.694
     },
     {
      "name": "INDUSTRY",
-     "value": 3.191
+     "value": 3.023
     },
     {
      "name": "BUILDINGS",
-     "value": 0.609
+     "value": 0.644
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.935
+     "value": 0.924
     },
     {
      "name": "WASTE",
-     "value": 0.088
+     "value": 0.094
     },
     {
      "name": "OTHER",
-     "value": -2.693
+     "value": -4.036
     },
     {
      "name": "2029",
-     "value": 191.18,
+     "value": 189.494,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-JK",
-  "sector": "AGRICULTURE",
+  "sector": "TRANSPORT",
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Jammu and Kashmir's forecast",
-  "body": "Top 3 sector drivers of Jammu and Kashmir's 2024→2029 forecast change: agriculture (+594 kt), transport (+580 kt), buildings (+305 kt).",
+  "body": "Top 3 sector drivers of Jammu and Kashmir's 2024→2029 forecast change: transport (+447 kt), agriculture (+445 kt), buildings (+201 kt).",
   "title_hi": "जम्मू और कश्मीर के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच जम्मू और कश्मीर के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: कृषि (+594 kt), परिवहन (+580 kt), भवन (+305 kt)।",
+  "body_hi": "2024→2029 के बीच जम्मू और कश्मीर के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+447 kt), कृषि (+445 kt), भवन (+201 kt)।",
   "evidence": {
    "changes_mt": {
-    "AGRICULTURE": 0.594,
-    "TRANSPORT": 0.58,
-    "BUILDINGS": 0.305
+    "TRANSPORT": 0.447,
+    "AGRICULTURE": 0.445,
+    "BUILDINGS": 0.201
    },
    "from": 2024,
    "to": 2029
@@ -2601,46 +2601,46 @@
     },
     {
      "name": "POWER",
-     "value": -0.001
+     "value": 0.001
     },
     {
      "name": "TRANSPORT",
-     "value": 0.58
+     "value": 0.447
     },
     {
      "name": "INDUSTRY",
-     "value": 0.164
+     "value": 0.084
     },
     {
      "name": "BUILDINGS",
-     "value": 0.305
+     "value": 0.201
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.594
+     "value": 0.445
     },
     {
      "name": "WASTE",
-     "value": 0.042
+     "value": 0.046
     },
     {
      "name": "OTHER",
-     "value": 0.099
+     "value": 0.097
     },
     {
      "name": "2029",
-     "value": 23.685,
+     "value": 23.223,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-KA",
@@ -2648,14 +2648,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Karnataka's forecast",
-  "body": "Top 3 sector drivers of Karnataka's 2024→2029 forecast change: industry (+9.2 Mt), power (+5.6 Mt), transport (+5.0 Mt).",
+  "body": "Top 3 sector drivers of Karnataka's 2024→2029 forecast change: industry (+5.5 Mt), transport (+3.3 Mt), agriculture (+1.9 Mt).",
   "title_hi": "कर्नाटक के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच कर्नाटक के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: उद्योग (+9.2 Mt), बिजली (+5.6 Mt), परिवहन (+5.0 Mt)।",
+  "body_hi": "2024→2029 के बीच कर्नाटक के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: उद्योग (+5.5 Mt), परिवहन (+3.3 Mt), कृषि (+1.9 Mt)।",
   "evidence": {
    "changes_mt": {
-    "INDUSTRY": 9.207,
-    "POWER": 5.606,
-    "TRANSPORT": 4.976
+    "INDUSTRY": 5.487,
+    "TRANSPORT": 3.267,
+    "AGRICULTURE": 1.891
    },
    "from": 2024,
    "to": 2029
@@ -2671,46 +2671,46 @@
     },
     {
      "name": "POWER",
-     "value": 5.606
+     "value": -1.438
     },
     {
      "name": "TRANSPORT",
-     "value": 4.976
+     "value": 3.267
     },
     {
      "name": "INDUSTRY",
-     "value": 9.207
+     "value": 5.487
     },
     {
      "name": "BUILDINGS",
-     "value": 1.364
+     "value": 1.245
     },
     {
      "name": "AGRICULTURE",
-     "value": 1.906
+     "value": 1.891
     },
     {
      "name": "WASTE",
-     "value": 1.474
+     "value": 1.433
     },
     {
      "name": "OTHER",
-     "value": 0.393
+     "value": 0.361
     },
     {
      "name": "2029",
-     "value": 276.697,
+     "value": 264.016,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-KL",
@@ -2718,14 +2718,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Kerala's forecast",
-  "body": "Top 3 sector drivers of Kerala's 2024→2029 forecast change: transport (+850 kt), industry (+693 kt), buildings (+439 kt).",
+  "body": "Top 3 sector drivers of Kerala's 2024→2029 forecast change: transport (+883 kt), industry (+579 kt), buildings (+408 kt).",
   "title_hi": "केरल के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच केरल के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+850 kt), उद्योग (+693 kt), भवन (+439 kt)।",
+  "body_hi": "2024→2029 के बीच केरल के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+883 kt), उद्योग (+579 kt), भवन (+408 kt)।",
   "evidence": {
    "changes_mt": {
-    "TRANSPORT": 0.85,
-    "INDUSTRY": 0.693,
-    "BUILDINGS": 0.439
+    "TRANSPORT": 0.883,
+    "INDUSTRY": 0.579,
+    "BUILDINGS": 0.408
    },
    "from": 2024,
    "to": 2029
@@ -2741,23 +2741,23 @@
     },
     {
      "name": "POWER",
-     "value": 0.153
+     "value": -0.224
     },
     {
      "name": "TRANSPORT",
-     "value": 0.85
+     "value": 0.883
     },
     {
      "name": "INDUSTRY",
-     "value": 0.693
+     "value": 0.579
     },
     {
      "name": "BUILDINGS",
-     "value": 0.439
+     "value": 0.408
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.175
+     "value": 0.17
     },
     {
      "name": "WASTE",
@@ -2765,22 +2765,22 @@
     },
     {
      "name": "OTHER",
-     "value": 0.074
+     "value": 0.076
     },
     {
      "name": "2029",
-     "value": 41.563,
+     "value": 41.071,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-LA",
@@ -2788,14 +2788,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Ladakh's forecast",
-  "body": "Top 3 sector drivers of Ladakh's 2024→2029 forecast change: agriculture (+470 kt), transport (+357 kt), other (+95 kt).",
+  "body": "Top 3 sector drivers of Ladakh's 2024→2029 forecast change: agriculture (+214 kt), transport (+212 kt), other (+90 kt).",
   "title_hi": "लद्दाख के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच लद्दाख के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: कृषि (+470 kt), परिवहन (+357 kt), अन्य (+95 kt)।",
+  "body_hi": "2024→2029 के बीच लद्दाख के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: कृषि (+214 kt), परिवहन (+212 kt), अन्य (+90 kt)।",
   "evidence": {
    "changes_mt": {
-    "AGRICULTURE": 0.47,
-    "TRANSPORT": 0.357,
-    "OTHER": 0.095
+    "AGRICULTURE": 0.214,
+    "TRANSPORT": 0.212,
+    "OTHER": 0.09
    },
    "from": 2024,
    "to": 2029
@@ -2815,42 +2815,42 @@
     },
     {
      "name": "TRANSPORT",
-     "value": 0.357
+     "value": 0.212
     },
     {
      "name": "INDUSTRY",
-     "value": 0.008
+     "value": -0.002
     },
     {
      "name": "BUILDINGS",
-     "value": 0.034
+     "value": 0.025
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.47
+     "value": 0.214
     },
     {
      "name": "WASTE",
-     "value": 0.003
+     "value": 0.002
     },
     {
      "name": "OTHER",
-     "value": 0.095
+     "value": 0.09
     },
     {
      "name": "2029",
-     "value": 11.306,
+     "value": 10.882,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-MH",
@@ -2858,14 +2858,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Maharashtra's forecast",
-  "body": "Top 3 sector drivers of Maharashtra's 2024→2029 forecast change: power (+11.1 Mt), industry (+7.8 Mt), transport (+3.2 Mt).",
+  "body": "Top 3 sector drivers of Maharashtra's 2024→2029 forecast change: power (+16.1 Mt), industry (+7.6 Mt), transport (+3.3 Mt).",
   "title_hi": "महाराष्ट्र के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच महाराष्ट्र के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+11.1 Mt), उद्योग (+7.8 Mt), परिवहन (+3.2 Mt)।",
+  "body_hi": "2024→2029 के बीच महाराष्ट्र के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+16.1 Mt), उद्योग (+7.6 Mt), परिवहन (+3.3 Mt)।",
   "evidence": {
    "changes_mt": {
-    "POWER": 11.147,
-    "INDUSTRY": 7.775,
-    "TRANSPORT": 3.189
+    "POWER": 16.108,
+    "INDUSTRY": 7.628,
+    "TRANSPORT": 3.326
    },
    "from": 2024,
    "to": 2029
@@ -2881,61 +2881,61 @@
     },
     {
      "name": "POWER",
-     "value": 11.147
+     "value": 16.108
     },
     {
      "name": "TRANSPORT",
-     "value": 3.189
+     "value": 3.326
     },
     {
      "name": "INDUSTRY",
-     "value": 7.775
+     "value": 7.628
     },
     {
      "name": "BUILDINGS",
-     "value": 2.034
+     "value": 1.833
     },
     {
      "name": "AGRICULTURE",
-     "value": 2.506
+     "value": 2.623
     },
     {
      "name": "WASTE",
-     "value": 1.765
+     "value": 1.754
     },
     {
      "name": "OTHER",
-     "value": 1.056
+     "value": 1.079
     },
     {
      "name": "2029",
-     "value": 444.266,
+     "value": 449.146,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-ML",
-  "sector": "TRANSPORT",
+  "sector": "INDUSTRY",
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Meghalaya's forecast",
-  "body": "Top 3 sector drivers of Meghalaya's 2024→2029 forecast change: transport (+168 kt), industry (+90 kt), buildings (+89 kt).",
+  "body": "Top 3 sector drivers of Meghalaya's 2024→2029 forecast change: industry (−700 kt), transport (+154 kt), agriculture (+93 kt).",
   "title_hi": "मेघालय के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच मेघालय के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+168 kt), उद्योग (+90 kt), भवन (+89 kt)।",
+  "body_hi": "2024→2029 के बीच मेघालय के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: उद्योग (−700 kt), परिवहन (+154 kt), कृषि (+93 kt)।",
   "evidence": {
    "changes_mt": {
-    "TRANSPORT": 0.168,
-    "INDUSTRY": 0.09,
-    "BUILDINGS": 0.089
+    "INDUSTRY": -0.7,
+    "TRANSPORT": 0.154,
+    "AGRICULTURE": 0.093
    },
    "from": 2024,
    "to": 2029
@@ -2951,27 +2951,27 @@
     },
     {
      "name": "POWER",
-     "value": 0.024
+     "value": 0.014
     },
     {
      "name": "TRANSPORT",
-     "value": 0.168
+     "value": 0.154
     },
     {
      "name": "INDUSTRY",
-     "value": 0.09
+     "value": -0.7
     },
     {
      "name": "BUILDINGS",
-     "value": 0.089
+     "value": 0.09
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.084
+     "value": 0.093
     },
     {
      "name": "WASTE",
-     "value": 0.022
+     "value": 0.032
     },
     {
      "name": "OTHER",
@@ -2979,18 +2979,18 @@
     },
     {
      "name": "2029",
-     "value": 11.726,
+     "value": 10.933,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-MN",
@@ -2998,14 +2998,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Manipur's forecast",
-  "body": "Top 3 sector drivers of Manipur's 2024→2029 forecast change: transport (+222 kt), buildings (+66 kt), agriculture (+52 kt).",
+  "body": "Top 3 sector drivers of Manipur's 2024→2029 forecast change: transport (+209 kt), buildings (+49 kt), agriculture (+43 kt).",
   "title_hi": "मणिपुर के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच मणिपुर के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+222 kt), भवन (+66 kt), कृषि (+52 kt)।",
+  "body_hi": "2024→2029 के बीच मणिपुर के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+209 kt), भवन (+49 kt), कृषि (+43 kt)।",
   "evidence": {
    "changes_mt": {
-    "TRANSPORT": 0.222,
-    "BUILDINGS": 0.066,
-    "AGRICULTURE": 0.052
+    "TRANSPORT": 0.209,
+    "BUILDINGS": 0.049,
+    "AGRICULTURE": 0.043
    },
    "from": 2024,
    "to": 2029
@@ -3025,42 +3025,42 @@
     },
     {
      "name": "TRANSPORT",
-     "value": 0.222
+     "value": 0.209
     },
     {
      "name": "INDUSTRY",
-     "value": 0.028
-    },
-    {
-     "name": "BUILDINGS",
-     "value": 0.066
-    },
-    {
-     "name": "AGRICULTURE",
-     "value": 0.052
-    },
-    {
-     "name": "WASTE",
      "value": 0.012
     },
     {
+     "name": "BUILDINGS",
+     "value": 0.049
+    },
+    {
+     "name": "AGRICULTURE",
+     "value": 0.043
+    },
+    {
+     "name": "WASTE",
+     "value": 0.014
+    },
+    {
      "name": "OTHER",
-     "value": 0.024
+     "value": 0.026
     },
     {
      "name": "2029",
-     "value": 4.672,
+     "value": 4.621,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-MP",
@@ -3068,14 +3068,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Madhya Pradesh's forecast",
-  "body": "Top 3 sector drivers of Madhya Pradesh's 2024→2029 forecast change: power (+28.0 Mt), agriculture (+3.3 Mt), other (+2.8 Mt).",
+  "body": "Top 3 sector drivers of Madhya Pradesh's 2024→2029 forecast change: power (+16.6 Mt), agriculture (+3.4 Mt), industry (+2.6 Mt).",
   "title_hi": "मध्य प्रदेश के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच मध्य प्रदेश के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+28.0 Mt), कृषि (+3.3 Mt), अन्य (+2.8 Mt)।",
+  "body_hi": "2024→2029 के बीच मध्य प्रदेश के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+16.6 Mt), कृषि (+3.4 Mt), उद्योग (+2.6 Mt)।",
   "evidence": {
    "changes_mt": {
-    "POWER": 28.02,
-    "AGRICULTURE": 3.318,
-    "OTHER": 2.762
+    "POWER": 16.579,
+    "AGRICULTURE": 3.384,
+    "INDUSTRY": 2.633
    },
    "from": 2024,
    "to": 2029
@@ -3091,46 +3091,46 @@
     },
     {
      "name": "POWER",
-     "value": 28.02
+     "value": 16.579
     },
     {
      "name": "TRANSPORT",
-     "value": 1.896
+     "value": 1.904
     },
     {
      "name": "INDUSTRY",
-     "value": 2.675
+     "value": 2.633
     },
     {
      "name": "BUILDINGS",
-     "value": 1.769
+     "value": 1.734
     },
     {
      "name": "AGRICULTURE",
-     "value": 3.318
+     "value": 3.384
     },
     {
      "name": "WASTE",
-     "value": 0.518
+     "value": 0.531
     },
     {
      "name": "OTHER",
-     "value": 2.762
+     "value": 2.237
     },
     {
      "name": "2029",
-     "value": 343.593,
+     "value": 331.636,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-MZ",
@@ -3138,14 +3138,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Mizoram's forecast",
-  "body": "Top 3 sector drivers of Mizoram's 2024→2029 forecast change: transport (+237 kt), agriculture (+36 kt), buildings (+20 kt).",
+  "body": "Top 3 sector drivers of Mizoram's 2024→2029 forecast change: transport (+100 kt), agriculture (+28 kt), other (+23 kt).",
   "title_hi": "मिज़ोरम के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच मिज़ोरम के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+237 kt), कृषि (+36 kt), भवन (+20 kt)।",
+  "body_hi": "2024→2029 के बीच मिज़ोरम के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+100 kt), कृषि (+28 kt), अन्य (+23 kt)।",
   "evidence": {
    "changes_mt": {
-    "TRANSPORT": 0.237,
-    "AGRICULTURE": 0.036,
-    "BUILDINGS": 0.02
+    "TRANSPORT": 0.1,
+    "AGRICULTURE": 0.028,
+    "OTHER": 0.023
    },
    "from": 2024,
    "to": 2029
@@ -3165,7 +3165,7 @@
     },
     {
      "name": "TRANSPORT",
-     "value": 0.237
+     "value": 0.1
     },
     {
      "name": "INDUSTRY",
@@ -3173,34 +3173,34 @@
     },
     {
      "name": "BUILDINGS",
-     "value": 0.02
+     "value": 0.022
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.036
+     "value": 0.028
     },
     {
      "name": "WASTE",
-     "value": 0.0
+     "value": -0.0
     },
     {
      "name": "OTHER",
-     "value": 0.019
+     "value": 0.023
     },
     {
      "name": "2029",
-     "value": 3.374,
+     "value": 3.235,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-NL",
@@ -3208,14 +3208,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Nagaland's forecast",
-  "body": "Top 3 sector drivers of Nagaland's 2024→2029 forecast change: transport (+188 kt), other (+57 kt), buildings (+33 kt).",
+  "body": "Top 3 sector drivers of Nagaland's 2024→2029 forecast change: transport (+49 kt), agriculture (+11 kt), industry (−9 kt).",
   "title_hi": "नागालैंड के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच नागालैंड के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+188 kt), अन्य (+57 kt), भवन (+33 kt)।",
+  "body_hi": "2024→2029 के बीच नागालैंड के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+49 kt), कृषि (+11 kt), उद्योग (−9 kt)।",
   "evidence": {
    "changes_mt": {
-    "TRANSPORT": 0.188,
-    "OTHER": 0.057,
-    "BUILDINGS": 0.033
+    "TRANSPORT": 0.049,
+    "AGRICULTURE": 0.011,
+    "INDUSTRY": -0.009
    },
    "from": 2024,
    "to": 2029
@@ -3231,23 +3231,23 @@
     },
     {
      "name": "POWER",
-     "value": 0.005
-    },
-    {
-     "name": "TRANSPORT",
-     "value": 0.188
-    },
-    {
-     "name": "INDUSTRY",
      "value": 0.003
     },
     {
+     "name": "TRANSPORT",
+     "value": 0.049
+    },
+    {
+     "name": "INDUSTRY",
+     "value": -0.009
+    },
+    {
      "name": "BUILDINGS",
-     "value": 0.033
+     "value": -0.003
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.017
+     "value": 0.011
     },
     {
      "name": "WASTE",
@@ -3255,37 +3255,37 @@
     },
     {
      "name": "OTHER",
-     "value": 0.057
+     "value": -0.004
     },
     {
      "name": "2029",
-     "value": 2.913,
+     "value": 2.656,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-OD",
-  "sector": "POWER",
+  "sector": "INDUSTRY",
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Odisha's forecast",
-  "body": "Top 3 sector drivers of Odisha's 2024→2029 forecast change: power (+15.6 Mt), industry (+11.1 Mt), agriculture (+1.9 Mt).",
+  "body": "Top 3 sector drivers of Odisha's 2024→2029 forecast change: industry (+8.4 Mt), agriculture (+1.6 Mt), power (+1.5 Mt).",
   "title_hi": "ओडिशा के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच ओडिशा के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+15.6 Mt), उद्योग (+11.1 Mt), कृषि (+1.9 Mt)।",
+  "body_hi": "2024→2029 के बीच ओडिशा के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: उद्योग (+8.4 Mt), कृषि (+1.6 Mt), बिजली (+1.5 Mt)।",
   "evidence": {
    "changes_mt": {
-    "POWER": 15.568,
-    "INDUSTRY": 11.058,
-    "AGRICULTURE": 1.939
+    "INDUSTRY": 8.447,
+    "AGRICULTURE": 1.644,
+    "POWER": 1.48
    },
    "from": 2024,
    "to": 2029
@@ -3301,46 +3301,46 @@
     },
     {
      "name": "POWER",
-     "value": 15.568
+     "value": 1.48
     },
     {
      "name": "TRANSPORT",
-     "value": 0.865
+     "value": 0.875
     },
     {
      "name": "INDUSTRY",
-     "value": 11.058
+     "value": 8.447
     },
     {
      "name": "BUILDINGS",
-     "value": 0.691
+     "value": 0.634
     },
     {
      "name": "AGRICULTURE",
-     "value": 1.939
+     "value": 1.644
     },
     {
      "name": "WASTE",
-     "value": 0.552
+     "value": 0.547
     },
     {
      "name": "OTHER",
-     "value": 0.56
+     "value": 0.592
     },
     {
      "name": "2029",
-     "value": 302.461,
+     "value": 285.448,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-PB",
@@ -3348,14 +3348,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Punjab's forecast",
-  "body": "Top 3 sector drivers of Punjab's 2024→2029 forecast change: power (+3.1 Mt), agriculture (+1.0 Mt), industry (+795 kt).",
+  "body": "Top 3 sector drivers of Punjab's 2024→2029 forecast change: power (−1.1 Mt), agriculture (+1.1 Mt), transport (+658 kt).",
   "title_hi": "पंजाब के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच पंजाब के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+3.1 Mt), कृषि (+1.0 Mt), उद्योग (+795 kt)।",
+  "body_hi": "2024→2029 के बीच पंजाब के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (−1.1 Mt), कृषि (+1.1 Mt), परिवहन (+658 kt)।",
   "evidence": {
    "changes_mt": {
-    "POWER": 3.124,
-    "AGRICULTURE": 1.013,
-    "INDUSTRY": 0.795
+    "POWER": -1.125,
+    "AGRICULTURE": 1.09,
+    "TRANSPORT": 0.658
    },
    "from": 2024,
    "to": 2029
@@ -3371,46 +3371,46 @@
     },
     {
      "name": "POWER",
-     "value": 3.124
+     "value": -1.125
     },
     {
      "name": "TRANSPORT",
-     "value": 0.683
+     "value": 0.658
     },
     {
      "name": "INDUSTRY",
-     "value": 0.795
+     "value": 0.589
     },
     {
      "name": "BUILDINGS",
-     "value": 0.424
-    },
-    {
-     "name": "AGRICULTURE",
-     "value": 1.013
-    },
-    {
-     "name": "WASTE",
      "value": 0.433
     },
     {
+     "name": "AGRICULTURE",
+     "value": 1.09
+    },
+    {
+     "name": "WASTE",
+     "value": 0.449
+    },
+    {
      "name": "OTHER",
-     "value": 0.141
+     "value": 0.131
     },
     {
      "name": "2029",
-     "value": 95.931,
+     "value": 91.544,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-PY",
@@ -3418,14 +3418,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Puducherry's forecast",
-  "body": "Top 3 sector drivers of Puducherry's 2024→2029 forecast change: transport (+42 kt), industry (+29 kt), buildings (+18 kt).",
+  "body": "Top 3 sector drivers of Puducherry's 2024→2029 forecast change: transport (+39 kt), buildings (+16 kt), waste (+15 kt).",
   "title_hi": "पुडुचेरी के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच पुडुचेरी के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+42 kt), उद्योग (+29 kt), भवन (+18 kt)।",
+  "body_hi": "2024→2029 के बीच पुडुचेरी के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+39 kt), भवन (+16 kt), अपशिष्ट (+15 kt)।",
   "evidence": {
    "changes_mt": {
-    "TRANSPORT": 0.042,
-    "INDUSTRY": 0.029,
-    "BUILDINGS": 0.018
+    "TRANSPORT": 0.039,
+    "BUILDINGS": 0.016,
+    "WASTE": 0.015
    },
    "from": 2024,
    "to": 2029
@@ -3445,15 +3445,15 @@
     },
     {
      "name": "TRANSPORT",
-     "value": 0.042
+     "value": 0.039
     },
     {
      "name": "INDUSTRY",
-     "value": 0.029
+     "value": 0.002
     },
     {
      "name": "BUILDINGS",
-     "value": 0.018
+     "value": 0.016
     },
     {
      "name": "AGRICULTURE",
@@ -3461,26 +3461,26 @@
     },
     {
      "name": "WASTE",
-     "value": 0.016
+     "value": 0.015
     },
     {
      "name": "OTHER",
-     "value": -0.002
+     "value": -0.003
     },
     {
      "name": "2029",
-     "value": 1.365,
+     "value": 1.333,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-RJ",
@@ -3488,14 +3488,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Rajasthan's forecast",
-  "body": "Top 3 sector drivers of Rajasthan's 2024→2029 forecast change: power (+9.1 Mt), industry (+4.1 Mt), transport (+3.8 Mt).",
+  "body": "Top 3 sector drivers of Rajasthan's 2024→2029 forecast change: power (+3.2 Mt), agriculture (+3.0 Mt), industry (+2.6 Mt).",
   "title_hi": "राजस्थान के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच राजस्थान के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+9.1 Mt), उद्योग (+4.1 Mt), परिवहन (+3.8 Mt)।",
+  "body_hi": "2024→2029 के बीच राजस्थान के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+3.2 Mt), कृषि (+3.0 Mt), उद्योग (+2.6 Mt)।",
   "evidence": {
    "changes_mt": {
-    "POWER": 9.124,
-    "INDUSTRY": 4.135,
-    "TRANSPORT": 3.792
+    "POWER": 3.227,
+    "AGRICULTURE": 2.976,
+    "INDUSTRY": 2.612
    },
    "from": 2024,
    "to": 2029
@@ -3511,46 +3511,46 @@
     },
     {
      "name": "POWER",
-     "value": 9.124
+     "value": 3.227
     },
     {
      "name": "TRANSPORT",
-     "value": 3.792
+     "value": 2.006
     },
     {
      "name": "INDUSTRY",
-     "value": 4.135
+     "value": 2.612
     },
     {
      "name": "BUILDINGS",
-     "value": 1.58
+     "value": 1.431
     },
     {
      "name": "AGRICULTURE",
-     "value": 3.714
+     "value": 2.976
     },
     {
      "name": "WASTE",
-     "value": 0.894
+     "value": 0.921
     },
     {
      "name": "OTHER",
-     "value": 0.558
+     "value": 0.576
     },
     {
      "name": "2029",
-     "value": 249.445,
+     "value": 239.398,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-SK",
@@ -3558,14 +3558,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Sikkim's forecast",
-  "body": "Top 3 sector drivers of Sikkim's 2024→2029 forecast change: transport (+99 kt), agriculture (+17 kt), buildings (+12 kt).",
+  "body": "Top 3 sector drivers of Sikkim's 2024→2029 forecast change: transport (+41 kt), agriculture (+16 kt), buildings (+10 kt).",
   "title_hi": "सिक्किम के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच सिक्किम के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+99 kt), कृषि (+17 kt), भवन (+12 kt)।",
+  "body_hi": "2024→2029 के बीच सिक्किम के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+41 kt), कृषि (+16 kt), भवन (+10 kt)।",
   "evidence": {
    "changes_mt": {
-    "TRANSPORT": 0.099,
-    "AGRICULTURE": 0.017,
-    "BUILDINGS": 0.012
+    "TRANSPORT": 0.041,
+    "AGRICULTURE": 0.016,
+    "BUILDINGS": 0.01
    },
    "from": 2024,
    "to": 2029
@@ -3585,7 +3585,7 @@
     },
     {
      "name": "TRANSPORT",
-     "value": 0.099
+     "value": 0.041
     },
     {
      "name": "INDUSTRY",
@@ -3593,49 +3593,49 @@
     },
     {
      "name": "BUILDINGS",
-     "value": 0.012
+     "value": 0.01
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.017
+     "value": 0.016
     },
     {
      "name": "WASTE",
-     "value": 0.003
+     "value": 0.001
     },
     {
      "name": "OTHER",
-     "value": 0.007
+     "value": 0.003
     },
     {
      "name": "2029",
-     "value": 1.475,
+     "value": 1.41,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-TN",
-  "sector": "POWER",
+  "sector": "INDUSTRY",
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Tamil Nadu's forecast",
-  "body": "Top 3 sector drivers of Tamil Nadu's 2024→2029 forecast change: power (+6.2 Mt), industry (+3.9 Mt), transport (+2.8 Mt).",
+  "body": "Top 3 sector drivers of Tamil Nadu's 2024→2029 forecast change: industry (+2.9 Mt), transport (+2.2 Mt), agriculture (+1.3 Mt).",
   "title_hi": "तमिलनाडु के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच तमिलनाडु के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+6.2 Mt), उद्योग (+3.9 Mt), परिवहन (+2.8 Mt)।",
+  "body_hi": "2024→2029 के बीच तमिलनाडु के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: उद्योग (+2.9 Mt), परिवहन (+2.2 Mt), कृषि (+1.3 Mt)।",
   "evidence": {
    "changes_mt": {
-    "POWER": 6.218,
-    "INDUSTRY": 3.857,
-    "TRANSPORT": 2.79
+    "INDUSTRY": 2.888,
+    "TRANSPORT": 2.212,
+    "AGRICULTURE": 1.268
    },
    "from": 2024,
    "to": 2029
@@ -3651,61 +3651,61 @@
     },
     {
      "name": "POWER",
-     "value": 6.218
+     "value": 0.336
     },
     {
      "name": "TRANSPORT",
-     "value": 2.79
+     "value": 2.212
     },
     {
      "name": "INDUSTRY",
-     "value": 3.857
+     "value": 2.888
     },
     {
      "name": "BUILDINGS",
-     "value": 1.09
+     "value": 1.0
     },
     {
      "name": "AGRICULTURE",
-     "value": 1.195
+     "value": 1.268
     },
     {
      "name": "WASTE",
-     "value": 1.094
+     "value": 1.06
     },
     {
      "name": "OTHER",
-     "value": 0.245
+     "value": 0.219
     },
     {
      "name": "2029",
-     "value": 218.838,
+     "value": 211.332,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-TR",
-  "sector": "POWER",
+  "sector": "TRANSPORT",
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Tripura's forecast",
-  "body": "Top 3 sector drivers of Tripura's 2024→2029 forecast change: power (+256 kt), transport (+135 kt), agriculture (+85 kt).",
+  "body": "Top 3 sector drivers of Tripura's 2024→2029 forecast change: transport (+121 kt), agriculture (+75 kt), power (−65 kt).",
   "title_hi": "त्रिपुरा के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच त्रिपुरा के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+256 kt), परिवहन (+135 kt), कृषि (+85 kt)।",
+  "body_hi": "2024→2029 के बीच त्रिपुरा के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+121 kt), कृषि (+75 kt), बिजली (−65 kt)।",
   "evidence": {
    "changes_mt": {
-    "POWER": 0.256,
-    "TRANSPORT": 0.135,
-    "AGRICULTURE": 0.085
+    "TRANSPORT": 0.121,
+    "AGRICULTURE": 0.075,
+    "POWER": -0.065
    },
    "from": 2024,
    "to": 2029
@@ -3721,61 +3721,61 @@
     },
     {
      "name": "POWER",
-     "value": 0.256
+     "value": -0.065
     },
     {
      "name": "TRANSPORT",
-     "value": 0.135
+     "value": 0.121
     },
     {
      "name": "INDUSTRY",
-     "value": 0.008
+     "value": 0.006
     },
     {
      "name": "BUILDINGS",
-     "value": 0.053
+     "value": 0.043
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.085
+     "value": 0.075
     },
     {
      "name": "WASTE",
-     "value": 0.007
+     "value": 0.009
     },
     {
      "name": "OTHER",
-     "value": 0.026
+     "value": 0.015
     },
     {
      "name": "2029",
-     "value": 5.33,
+     "value": 4.964,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-TS",
-  "sector": "AGRICULTURE",
+  "sector": "POWER",
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Telangana's forecast",
-  "body": "Top 3 sector drivers of Telangana's 2024→2029 forecast change: agriculture (−4.4 Mt), power (+3.0 Mt), industry (+1.9 Mt).",
+  "body": "Top 3 sector drivers of Telangana's 2024→2029 forecast change: power (+4.7 Mt), industry (+1.7 Mt), transport (+1.1 Mt).",
   "title_hi": "तेलंगाना के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच तेलंगाना के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: कृषि (−4.4 Mt), बिजली (+3.0 Mt), उद्योग (+1.9 Mt)।",
+  "body_hi": "2024→2029 के बीच तेलंगाना के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+4.7 Mt), उद्योग (+1.7 Mt), परिवहन (+1.1 Mt)।",
   "evidence": {
    "changes_mt": {
-    "AGRICULTURE": -4.379,
-    "POWER": 2.972,
-    "INDUSTRY": 1.901
+    "POWER": 4.664,
+    "INDUSTRY": 1.693,
+    "TRANSPORT": 1.093
    },
    "from": 2024,
    "to": 2029
@@ -3791,61 +3791,61 @@
     },
     {
      "name": "POWER",
-     "value": 2.972
+     "value": 4.664
     },
     {
      "name": "TRANSPORT",
-     "value": 1.065
+     "value": 1.093
     },
     {
      "name": "INDUSTRY",
-     "value": 1.901
+     "value": 1.693
     },
     {
      "name": "BUILDINGS",
-     "value": 0.493
+     "value": 0.529
     },
     {
      "name": "AGRICULTURE",
-     "value": -4.379
+     "value": -0.126
     },
     {
      "name": "WASTE",
-     "value": 0.424
+     "value": 0.431
     },
     {
      "name": "OTHER",
-     "value": -0.28
+     "value": 0.806
     },
     {
      "name": "2029",
-     "value": 178.659,
+     "value": 185.551,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-UK",
-  "sector": "AGRICULTURE",
+  "sector": "TRANSPORT",
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Uttarakhand's forecast",
-  "body": "Top 3 sector drivers of Uttarakhand's 2024→2029 forecast change: agriculture (+315 kt), transport (+306 kt), industry (+222 kt).",
+  "body": "Top 3 sector drivers of Uttarakhand's 2024→2029 forecast change: transport (+268 kt), agriculture (+264 kt), buildings (+180 kt).",
   "title_hi": "उत्तराखंड के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच उत्तराखंड के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: कृषि (+315 kt), परिवहन (+306 kt), उद्योग (+222 kt)।",
+  "body_hi": "2024→2029 के बीच उत्तराखंड के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: परिवहन (+268 kt), कृषि (+264 kt), भवन (+180 kt)।",
   "evidence": {
    "changes_mt": {
-    "AGRICULTURE": 0.315,
-    "TRANSPORT": 0.306,
-    "INDUSTRY": 0.222
+    "TRANSPORT": 0.268,
+    "AGRICULTURE": 0.264,
+    "BUILDINGS": 0.18
    },
    "from": 2024,
    "to": 2029
@@ -3861,46 +3861,46 @@
     },
     {
      "name": "POWER",
-     "value": 0.131
+     "value": 0.022
     },
     {
      "name": "TRANSPORT",
-     "value": 0.306
+     "value": 0.268
     },
     {
      "name": "INDUSTRY",
-     "value": 0.222
+     "value": 0.081
     },
     {
      "name": "BUILDINGS",
-     "value": 0.209
+     "value": 0.18
     },
     {
      "name": "AGRICULTURE",
-     "value": 0.315
+     "value": 0.264
     },
     {
      "name": "WASTE",
-     "value": 0.149
+     "value": 0.137
     },
     {
      "name": "OTHER",
-     "value": 0.087
+     "value": 0.08
     },
     {
      "name": "2029",
-     "value": 17.929,
+     "value": 17.542,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-UP",
@@ -3908,14 +3908,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives Uttar Pradesh's forecast",
-  "body": "Top 3 sector drivers of Uttar Pradesh's 2024→2029 forecast change: power (+8.9 Mt), agriculture (+4.7 Mt), industry (+3.6 Mt).",
+  "body": "Top 3 sector drivers of Uttar Pradesh's 2024→2029 forecast change: power (+8.7 Mt), agriculture (+4.9 Mt), industry (+3.1 Mt).",
   "title_hi": "उत्तर प्रदेश के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच उत्तर प्रदेश के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+8.9 Mt), कृषि (+4.7 Mt), उद्योग (+3.6 Mt)।",
+  "body_hi": "2024→2029 के बीच उत्तर प्रदेश के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: बिजली (+8.7 Mt), कृषि (+4.9 Mt), उद्योग (+3.1 Mt)।",
   "evidence": {
    "changes_mt": {
-    "POWER": 8.9,
-    "AGRICULTURE": 4.746,
-    "INDUSTRY": 3.576
+    "POWER": 8.673,
+    "AGRICULTURE": 4.853,
+    "INDUSTRY": 3.089
    },
    "from": 2024,
    "to": 2029
@@ -3931,46 +3931,46 @@
     },
     {
      "name": "POWER",
-     "value": 8.9
+     "value": 8.673
     },
     {
      "name": "TRANSPORT",
-     "value": 3.066
+     "value": 2.872
     },
     {
      "name": "INDUSTRY",
-     "value": 3.576
+     "value": 3.089
     },
     {
      "name": "BUILDINGS",
-     "value": 2.552
+     "value": 3.037
     },
     {
      "name": "AGRICULTURE",
-     "value": 4.746
+     "value": 4.853
     },
     {
      "name": "WASTE",
-     "value": 0.806
+     "value": 0.754
     },
     {
      "name": "OTHER",
-     "value": 0.961
+     "value": 0.919
     },
     {
      "name": "2029",
-     "value": 408.874,
+     "value": 408.462,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-WB",
@@ -3978,14 +3978,14 @@
   "type": "DRIVERS",
   "severity": "info",
   "title": "What drives West Bengal's forecast",
-  "body": "Top 3 sector drivers of West Bengal's 2024→2029 forecast change: industry (+4.4 Mt), power (+2.3 Mt), agriculture (+1.6 Mt).",
+  "body": "Top 3 sector drivers of West Bengal's 2024→2029 forecast change: industry (+3.7 Mt), agriculture (+1.7 Mt), transport (+1.1 Mt).",
   "title_hi": "पश्चिम बंगाल के पूर्वानुमान के मुख्य कारक",
-  "body_hi": "2024→2029 के बीच पश्चिम बंगाल के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: उद्योग (+4.4 Mt), बिजली (+2.3 Mt), कृषि (+1.6 Mt)।",
+  "body_hi": "2024→2029 के बीच पश्चिम बंगाल के पूर्वानुमान परिवर्तन के शीर्ष 3 क्षेत्र: उद्योग (+3.7 Mt), कृषि (+1.7 Mt), परिवहन (+1.1 Mt)।",
   "evidence": {
    "changes_mt": {
-    "INDUSTRY": 4.354,
-    "POWER": 2.272,
-    "AGRICULTURE": 1.623
+    "INDUSTRY": 3.677,
+    "AGRICULTURE": 1.747,
+    "TRANSPORT": 1.11
    },
    "from": 2024,
    "to": 2029
@@ -4001,46 +4001,46 @@
     },
     {
      "name": "POWER",
-     "value": 2.272
+     "value": 0.441
     },
     {
      "name": "TRANSPORT",
-     "value": 1.046
+     "value": 1.11
     },
     {
      "name": "INDUSTRY",
-     "value": 4.354
+     "value": 3.677
     },
     {
      "name": "BUILDINGS",
-     "value": 1.067
+     "value": 0.966
     },
     {
      "name": "AGRICULTURE",
-     "value": 1.623
+     "value": 1.747
     },
     {
      "name": "WASTE",
-     "value": 0.209
+     "value": 0.244
     },
     {
      "name": "OTHER",
-     "value": 0.766
+     "value": 0.287
     },
     {
      "name": "2029",
-     "value": 239.332,
+     "value": 236.468,
      "total": true
     }
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Δ_sector = forecast P50_2029 (reconciled) − observed CO₂e_2024; ranked by |Δ|",
    "inputs": "Reconciled state × sector forecast; observed sector CO₂e",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · CarbonScope Forecast (P50)"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-DL",
@@ -4079,12 +4079,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Per-capita CO₂e = state CO₂e (t) ÷ population; India average = Σ CO₂e ÷ Σ population",
    "inputs": "2024; comparisons limited to states with ≥ 2 M people (≥ 20 M for the low end)",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-BR",
@@ -4116,12 +4116,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Per-capita CO₂e = state CO₂e (t) ÷ population; India average = Σ CO₂e ÷ Σ population",
    "inputs": "2024; comparisons limited to states with ≥ 2 M people (≥ 20 M for the low end)",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-CG",
@@ -4153,12 +4153,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Per-capita CO₂e = state CO₂e (t) ÷ population; India average = Σ CO₂e ÷ Σ population",
    "inputs": "2024; comparisons limited to states with ≥ 2 M people (≥ 20 M for the low end)",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-DL",
@@ -4190,12 +4190,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Per-capita CO₂e = state CO₂e (t) ÷ population; India average = Σ CO₂e ÷ Σ population",
    "inputs": "2024; comparisons limited to states with ≥ 2 M people (≥ 20 M for the low end)",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-KL",
@@ -4227,12 +4227,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Per-capita CO₂e = state CO₂e (t) ÷ population; India average = Σ CO₂e ÷ Σ population",
    "inputs": "2024; comparisons limited to states with ≥ 2 M people (≥ 20 M for the low end)",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": "IN-UK",
@@ -4264,12 +4264,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Per-capita CO₂e = state CO₂e (t) ÷ population; India average = Σ CO₂e ÷ Σ population",
    "inputs": "2024; comparisons limited to states with ≥ 2 M people (≥ 20 M for the low end)",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · Census/MoSPI population"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": null,
@@ -4375,12 +4375,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Intensity_t = Σ_states sector CO₂e_t ÷ Σ_states real GSDP_t; CAGR = (I_end ÷ I_2015)^(1/n) − 1",
    "inputs": "National totals 2005–2024",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": null,
@@ -4486,12 +4486,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Intensity_t = Σ_states sector CO₂e_t ÷ Σ_states real GSDP_t; CAGR = (I_end ÷ I_2015)^(1/n) − 1",
    "inputs": "National totals 2005–2024",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": null,
@@ -4597,12 +4597,12 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "Intensity_t = Σ_states sector CO₂e_t ÷ Σ_states real GSDP_t; CAGR = (I_end ÷ I_2015)^(1/n) − 1",
    "inputs": "National totals 2005–2024",
    "source": "EDGAR 2025 sector grids, downscaled to states (CO₂e, AR6 GWP-100) · MoSPI GSDP"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  },
  {
   "state_code": null,
@@ -4660,11 +4660,11 @@
    ]
   },
   "how": {
-   "updated": "2026-09-28",
+   "updated": "2026-12-09",
    "formula": "GEF_t = Σ plant CO₂_t ÷ Σ plant net generation_t (grid-connected coal, gas, oil, hydro, nuclear)",
    "inputs": "CEA CO₂ Baseline Database v22, FY2017–FY2024 (FY t–t+1 → year t)",
    "source": "CEA CO₂ Baseline Database"
   },
-  "generated_at": "2026-09-28T04:44:17Z"
+  "generated_at": "2026-12-09T07:07:30Z"
  }
 ]

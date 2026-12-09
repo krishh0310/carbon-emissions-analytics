@@ -63,7 +63,7 @@ def state_structure() -> pd.DataFrame:
     road = st[st.year == ly].set_index("state_code").edgar_road_mt
     out = pd.DataFrame({"fossil_share": fossil, "grid_ef": ef}).reindex(tr.index)
     out["road_share"] = (road / tr.replace(0, np.nan)).clip(0, 1)
-    return out.fillna({"fossil_share": FOSSIL_DEFAULT, "grid_ef": EF_GRID_DEFAULT, "road_share": ROAD_SHARE_DEFAULT})
+    return out
 
 
 def apply(fc: pd.DataFrame, p: Params, structure: pd.DataFrame, states: list[str] | None = None) -> pd.DataFrame:
@@ -73,7 +73,8 @@ def apply(fc: pd.DataFrame, p: Params, structure: pd.DataFrame, states: list[str
     y0 = fc.year.min() - 1
     span = max(fc.year.max() - y0, 1)
     r = (fc.year - y0) / span
-    s = structure.reindex(fc.state_code)
+    s = structure.reindex(fc.state_code).fillna(
+        {"fossil_share": FOSSIL_DEFAULT, "grid_ef": EF_GRID_DEFAULT, "road_share": ROAD_SHARE_DEFAULT})
     fossil, ef, road = s.fossil_share.to_numpy(), s.grid_ef.to_numpy(), s.road_share.to_numpy()
     fossil = np.clip(fossil, 0.05, 1)
     factor = np.ones(len(fc))
@@ -99,21 +100,29 @@ def apply(fc: pd.DataFrame, p: Params, structure: pd.DataFrame, states: list[str
     base = fc["p50"].to_numpy()
     fc["scenario_p50"] = base * factor + add
     delta = fc.scenario_p50 - base
-    fc["scenario_p10"] = np.minimum(fc.p10 * factor + add - 0.2 * np.abs(delta), fc.scenario_p50)
+    fc["scenario_p10"] = np.minimum(fc.p10 * factor + add - 0.2 * np.abs(delta), fc.scenario_p50).clip(lower=0)
     fc["scenario_p90"] = np.maximum(fc.p90 * factor + add + 0.2 * np.abs(delta), fc.scenario_p50)
     fc["delta_mt"] = delta
     return fc
 
 
-def run(params: Params, states: list[str] | None = None, model: str | None = None) -> dict:
-    from src.champion import best
+def run(params: Params, states: list[str] | None = None, model: str | None = None, *,
+        forecast_rows: list[dict] | None = None) -> dict:
+    if forecast_rows is None:
+        from src.champion import best
 
-    model = model or best("state_sector")
-    fc = pd.read_parquet(ROOT / "results" / "forecasts_sector.parquet")
-    fc = fc[fc.model == model].copy()
+        model = model or best("state_sector")
+        fc = pd.read_parquet(ROOT / "results" / "forecasts_sector.parquet")
+        fc = fc[fc.model == model].copy()
+    else:
+        fc = pd.DataFrame(forecast_rows)
     if fc.empty:
         raise ValueError(f"no sector forecasts for model {model}")
-    fc["p50"] = fc.p50_reconciled.fillna(fc.p50)
+    unknown = set(states or []) - set(fc.state_code)
+    if unknown:
+        raise ValueError(f"no sector forecasts for {', '.join(sorted(unknown))}")
+    if "p50_reconciled" in fc:
+        fc["p50"] = fc.p50_reconciled.fillna(fc.p50)
     out = apply(fc[["state_code", "sector", "year", "p10", "p50", "p90"]], params, state_structure(), states)
     end = out[out.year == out.year.max()]
     by_state = end.groupby("state_code")[["p50", "scenario_p50", "scenario_p10", "scenario_p90", "delta_mt"]].sum()

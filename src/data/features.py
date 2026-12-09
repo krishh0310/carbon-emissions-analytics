@@ -34,7 +34,7 @@ FEATURE_GROUPS: dict[str, list[str]] = {
     "history": ["co2_log", "co2_lag1", "co2_lag3", "co2_lag5", "co2_rolling_mean_5y", "co2_growth_yoy",
                 "carbon_intensity", "per_capita_co2", "edgar_buildings_mt"],
 }
-# "known future" covariates for TFT decoder (deterministic calendars/policies)
+# Policy state supplied to the TFT decoder. Historical announcement vintages are unavailable.
 KNOWN_FUTURE = ["covid_dummy", "renewable_target_dummy", "ujala_led_dummy", "pat_scheme_dummy", "nsm_phase", "ev_policy_dummy",
                 "ndc_phase"]
 LOG1P = ["co2_mt", "edgar_power_mt", "edgar_industry_mt", "edgar_road_mt", "edgar_cement_mt", "edgar_buildings_mt",
@@ -212,14 +212,11 @@ def make_windows(df: pd.DataFrame, window: int = WINDOW, prep: Prep | None = Non
                 if np.isnan(ylog[j]):
                     continue
                 tgt = np.full(H, np.nan)
-                fut = np.zeros((H, len(KNOWN_FUTURE)), np.float32)
+                fut = np.tile(fut_all[idx[j]], (H, 1))
+                fut[:, KNOWN_FUTURE.index("covid_dummy")] = 0.0
                 for h in range(1, H + 1):
                     if j + h <= last:
                         tgt[h - 1] = ylog[j + h] - ylog[j]
-                        fut[h - 1] = fut_all[idx[j + h]]
-                    else:  # beyond panel: carry last known policy state (calendar dummies extend deterministically)
-                        fut[h - 1] = fut_all[idx[last]]
-                        fut[h - 1, 0] = 0.0  # covid_dummy
                 out["X"].append(Xall[idx[j - window + 1: j + 1]])
                 out["fut"].append(fut)
                 out["state"].append(si)

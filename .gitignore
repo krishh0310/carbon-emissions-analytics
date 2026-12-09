@@ -14,6 +14,10 @@ data/processed/
 models/checkpoints/
 mlruns/
 results/*.parquet
+!results/forecasts.parquet
+!results/forecasts_sector.parquet
+!results/backtest.parquet
+!results/backtest_sector.parquet
 results/*.log
 test_api.db
 frontend/node_modules/

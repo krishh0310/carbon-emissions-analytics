@@ -267,8 +267,10 @@ def run_scenario(request: Request, body: ScenarioIn, db: DB, user: Viewer):
         name, p = PRESETS[body.preset]
     else:
         name, p = body.name, Params(body.renewable_pp, body.ev_share_pct, body.industrial_growth_pp, body.building_efficiency_pct)
+    points = [{"state_code": f.state_code, "sector": f.sector, **_sector_point(f)} for f in db.scalars(
+        select(ForecastSector).where(ForecastSector.model_id == served.id))]
     try:
-        res = run(p.validate(), body.states, body.model)
+        res = run(p.validate(), body.states, body.model, forecast_rows=points)
     except (ValueError, FileNotFoundError) as e:
         raise HTTPException(422, str(e)) from e
     sc = Scenario(name=name, params={**res["params"], "states": body.states, "model": body.model}, results=res, created_by=user.id)

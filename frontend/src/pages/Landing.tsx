@@ -225,6 +225,7 @@ export default function Landing({ onDone }: { onDone?: () => void }) {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={onDone ? "#signin" : "/"} className="rounded-md px-6 py-3 text-[16px] font-semibold text-white" style={{ background: INK }}>{onDone ? "Sign in to explore" : "Open the dashboard"}</a>
+            <a href="/demo/" className="rounded-md border-2 px-6 py-3 text-[16px] font-semibold" style={{ borderColor: INK }}>Try the Maharashtra EV demo</a>
             <a href="#inside" className="rounded-md border-2 px-6 py-3 text-[16px] font-semibold" style={{ borderColor: INK }}>See what's inside</a>
           </div>
         </section>

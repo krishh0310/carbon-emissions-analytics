@@ -97,7 +97,7 @@ def run(models: list[str], fast: bool = False, final: bool = True) -> pd.DataFra
         lvl_l = E.to_level(wl, ql)[..., 1]
         rec_l = E.reconcile_panel(wl, lvl_l, {k: v for k, v in nat_base.items() if k[0] == latest}, Ws)[0] \
             if not np.isnan(lvl_l).any() else np.full_like(lvl_l, np.nan)  # partial coverage (ARIMA): not reconcilable
-        forecasts.append(E.to_frame(wl, ql, name, rec_l))
+        forecasts.append(E.to_frame(wl, ql, name, rec_l, production=True))
 
         ck = getattr(fm, "checkpoint_path", None)
         if name not in DEEP:

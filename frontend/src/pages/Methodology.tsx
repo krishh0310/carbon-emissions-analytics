@@ -18,7 +18,8 @@ const SOURCES: [string, string, string, string, string][] = [
   ["MoSPI GSDP (via Wikipedia mirror of MoSPI tables)", "https://mospi.gov.in", "Real & nominal GSDP 2011-12 series", "GODL-India", "carbon intensity, decoupling"],
   ["Census 2001/2011 + 2023/24 estimates", "https://censusindia.gov.in", "State population, urban share; UA population for cities", "GODL-India", "per-capita values"],
   ["World Bank WDI", "https://data.worldbank.org", "India real GDP & deflator (GSDP back-cast, constant prices)", "CC BY 4.0", "GSDP pre-2011"],
-  ["NASA POWER (monthly)", "https://power.larc.nasa.gov", "Temperature, precipitation → CDD/HDD, JJAS monsoon, drought flag", "Public domain (NASA)", "climate layers & drivers"],
+  ["IMD gridded climate", "https://www.imdpune.gov.in/", "Daily temperature and rainfall, area-weighted to states", "IMD data portal", "climate layers & drivers"],
+  ["NASA POWER (monthly)", "https://power.larc.nasa.gov", "State main-city temperature and precipitation fallback", "Public domain (NASA)", "climate layers & drivers"],
   ["OxCGRT subnational", "https://github.com/OxCGRT/covid-policy-dataset", "Lockdown stringency 2020–22", "CC BY 4.0", "COVID shock feature"],
   ["Our World in Data CO₂ & GHG", "https://github.com/owid/co2-data", "India + peers 1850–latest: fossil CO₂ by fuel, per-capita, cumulative, share of world, total GHG (Jones et al. 2023)", "CC BY 4.0", "Analytics → Global, Sources"],
   ["World Bank WDI API (EN.GHG.*)", "https://api.worldbank.org/v2/country/IND/indicator/EN.GHG.ALL.MT.CE.AR5", "India total GHG, CO₂, CH₄, N₂O (AR5 CO₂e) 1970–latest", "CC BY 4.0", "Analytics → Sources"],
@@ -28,11 +29,11 @@ const SOURCES: [string, string, string, string, string][] = [
 
 const GAPS = [
   ["GHG Platform India state inventories", "Downloads are form-gated; validation layer shows 'n/a' until a CSV is placed in data/manual/extra."],
-  ["PPAC state fuel sales", "Published as PDF/XLS behind dynamic pages; drop-in CSV slot `diesel_sales_kt`, `petrol_sales_kt`, `lpg_sales_kt`."],
+  ["PPAC state fuel sales", "Petrol, diesel and total petroleum sales come from the cached PPAC workbook. Petrol is missing in 53.8% of state-years in this snapshot."],
   ["VAHAN EV registrations", "Dashboard is JavaScript-only (no open API); drop-in CSV slot `ev_registrations`."],
   ["Indian Railways freight, DGCA airport traffic", "Year-book PDFs; drop-in CSV slots `rail_freight_mt`, `air_passengers_mn`."],
   ["VIIRS nightlights", "Annual composites require an EOG login; drop-in CSV slot `nightlights_radiance`."],
-  ["IMD gridded rainfall/temperature", "Replaced by NASA POWER monthly data at each state's main city (documented)."],
+  ["IMD gridded rainfall/temperature", "IMD supplies 1,023 state-years in the pinned release. The other 237 use NASA POWER monthly data at the state's main city."],
 ];
 
 export default function Methodology() {
@@ -77,7 +78,7 @@ export default function Methodology() {
           <F name="Anomaly score" f="z = (growth_latest − mean(growth, prior 5 yrs)) ÷ max(sd(growth, prior 5 yrs), 1 pp)" notes="Flagged at |z| ≥ 2; ≥ 3 = watch." />
           <F name="Decoupling" f="absolute decoupling year: GSDP_t > GSDP_(t−1) and CO₂e_t < CO₂e_(t−1)" notes="Relative decoupling: CO₂e CAGR < GSDP CAGR." />
           <F name="Forecast (CarbonScope Forecast)" f="ŷ_(t+h) = exp(log(1+y_t) + Δ̂_h) − 1,  h = 1…5;  bands = P10/P50/P90"
-            notes="A panel of statistical and deep-learning models is trained on 1990–2014, validated on 2015–2019 and tested on 2020–2024; the model with the best validation score is served. Models are retrained on schedule and a new model is promoted only if it beats the current one." />
+            notes="Targets through 2014 are used for training, 2015–2019 for validation, and 2020–2024 for retrospective evaluation. Displayed bands use model quantiles adjusted around the reconciled point. Sums of bounds are descriptive and have no calibrated probability coverage." />
           <F name="MinT reconciliation" f="ỹ = S (Sᵀ W⁻¹ S)⁻¹ Sᵀ W⁻¹ ŷ,  W = diag(train residual variances)"
             notes="Hierarchy: India → 36 states and 7 sectors → 252 state×sector cells. After reconciliation Σ cells = state total = national total exactly." />
           <F name="MASE (forecast accuracy)" f="MASE = mean |ŷ − y| ÷ mean |y_t − y_(t−1)| (training period)" notes="< 1 beats a naive 'same as last year' forecast." />
@@ -86,11 +87,11 @@ export default function Methodology() {
           <F name="Source triangulation (power)" f="agreement = 1 − |EDGAR_power − CEA_power| ÷ CEA_power;  divergence flag if > 15 %"
             notes="CEA (plant-level, FY2017+) is the calibration anchor for the power sector; EDGAR is the baseline elsewhere." />
           <F name="EDGAR single-cell correction (diffuse sectors)" f="if max_cell ÷ Σ_India cells > 20 %:  cell → 0,  others × (Σ_India ÷ Σ_others)"
-            notes="EDGAR parks part of India's enteric-fermentation and manure CH₄ (~57 %) and waste-incineration (~96 %) in one grid cell (11.25°N 78.15°E, Tamil Nadu). For diffuse sectors (livestock, soils, waste, buildings, road) that cell is spread over India's other cells in proportion to their own emissions; the national total is unchanged." />
+            notes="For diffuse sources, concentrated cells are redistributed proportionally across other Indian grid cells. This conserves the sum over whole cells. Area-weighted totals can change with the distribution across coastal and border cells." />
           <F name="Climate TRACE → CarbonScope sectors" f="subsector → sector by keyword rules; LULUCF (net-forest, removals, fires) and international aviation/shipping excluded"
             notes="Coal mining and oil & gas production/refining map to Other. Used only for comparison, never for training." />
           <F name="Scenario counterfactual" f="power × (1 − ΔRE ÷ fossil share) + EV load;  transport × (1 − EV share × road share);  industry × (1+Δg)^t;  buildings × (1 − efficiency)"
-            notes="Applied to the reconciled forecast, ramping to 2029; bands widened by ±20 % of the change. The levers never varied in the training data, so they are applied as explicit identities rather than learned responses." />
+            notes="Levers are structural assumptions. The dashboard widens model bounds by an assumed ±20% of each sector change. Missing inputs use documented defaults of 75% fossil share, 0.72 tCO₂/MWh grid factor and 90% road share." />
         </div>
       </section>
 

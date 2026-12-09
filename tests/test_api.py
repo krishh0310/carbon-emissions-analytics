@@ -152,3 +152,34 @@ def test_analytics_endpoints(client):
 def test_public_summary_needs_no_login(client):
     r = client.get("/api/v2/analytics/public")
     assert r.status_code == 200 and "facts" in r.json() and "forecast" not in r.text
+
+
+def test_scenario_uses_served_forecast_version(client, monkeypatch):
+    import pandas as pd
+
+    from src import scenarios
+
+    monkeypatch.setattr(scenarios, "state_structure", lambda: pd.DataFrame(
+        {"road_share": [0.8], "grid_ef": [0.6], "fossil_share": [0.8]}, index=["IN-MH"]))
+    with dbm.session() as s:
+        for version, status, multiplier in (("old", "archived", 10), ("active", "champion", 1)):
+            model = dbm.Model(name="s_naive", version=version, target="co2e_mt", horizon=5, metrics={},
+                              level="state_sector", status=status, val_score=1.0)
+            s.add(model)
+            s.flush()
+            for sector, value in (("TRANSPORT", 20), ("POWER", 100)):
+                point = value * multiplier
+                s.add(dbm.ForecastSector(model_id=model.id, state_code="IN-MH", target="co2e_mt", sector=sector,
+                                         year=2029, p10=point - 1, p50=point, p90=point + 1, p50_reconciled=point))
+        s.commit()
+    payload = {"states": ["IN-MH"], "ev_share_pct": 25}
+    assert client.post("/api/v2/scenarios/run", json=payload).status_code == 401
+    client.post("/api/v1/auth/register", json={"email": "scenario@example.com", "password": "viewerpass1"})
+    h = {"Authorization": f"Bearer {_login(client, 'scenario@example.com', 'viewerpass1')['access_token']}"}
+    r = client.post("/api/v2/scenarios/run", json=payload, headers=h)
+    assert r.status_code == 201, r.text
+    rows = {row["sector"]: row for row in r.json()["cells"]}
+    assert rows["TRANSPORT"]["p50"] == 20
+    assert rows["TRANSPORT"]["delta_mt"] == -4  # 20 × 0.8 × 25%
+    assert rows["POWER"]["delta_mt"] == 3  # 4 × 0.6 / (0.25 × 3.2)
+    assert r.json()["national"]["delta_mt"] == -1

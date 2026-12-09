@@ -1,0 +1,25 @@
+{
+  "id": "mh-ev-2024-4e7fcc7583a6",
+  "training_run": "20261209",
+  "model": "lightgbm",
+  "cutoff": 2024,
+  "year": 2029,
+  "cea_fiscal_year_start": 2024,
+  "road_share": 0.9391034916212351,
+  "grid_factor": 0.8770165190429167,
+  "fuel_factor": 0.25,
+  "ev_efficiency_ratio": 3.2,
+  "sensitivity": 0.2,
+  "power_baseline": 203.81970442249514,
+  "transport_baseline": 36.45056662333873,
+  "power_per_pp": 0.37526280948543445,
+  "transport_per_pp": -0.3423085438755038,
+  "sha256": {
+    "india_states_panel.parquet": "6738642e01397e5279d40aea1a0093aacb45edebdb56c723985716581273d651",
+    "india_states_sector_panel.parquet": "2608d52d0c5cd53fecd27d8dd37eac2c4709b518498c5a90ea89f1369acc80bc",
+    "forecasts_sector.parquet": "4e7fcc7583a6715abcfbe2b44c8244d80709e007d1fa2ebcb750586e4a96c67f",
+    "sector_registry.json": "174b52a83aa37556c4e7ccf16e2f63b19d165be57791fdacae63050e06ac105b",
+    "models.yaml": "e318bd75d5364fb5612371a7e5d17ca508f3710ef743087efef5a74683c0cbc0",
+    "raw_manifest.json": "abd42dd60d4b3dbdfcb98ff501596c7de1ffe1a6dd601426b8394d52ec865c45"
+  }
+}

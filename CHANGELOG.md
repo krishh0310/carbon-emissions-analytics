@@ -1,5 +1,12 @@
 # Changelog
 
+## Release audit (2026-12-09)
+
+- Fixed EDGAR ingestion type checks and missing required CO₂ totals handling. CI runs frontend lint and schedules the Docker build independently.
+- Removed future-policy lookahead from TFT windows and reran all 21 benchmarks. The release ships forecast and backtest files, a two-seed neural benchmark and a data audit.
+- Made scenarios use the exact stored forecast version served by the API. Worker job failures propagate to RQ, and subset runs register only the newly trained state models.
+- Added the signed-out `/demo/` Maharashtra EV walkthrough with a pinned, read-only snapshot. Corrected cross-source comparison and forecast interval labels.
+
 ## v4 follow-up — landing placement (2026-09-27)
 
 - `frontend/src/App.tsx`, `frontend/src/pages/Landing.tsx`: About is linked from the public header at `/about`; it stays outside the signed-in navigation. Authenticated `/about` returns to the dashboard.

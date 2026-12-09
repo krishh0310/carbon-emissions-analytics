@@ -2,6 +2,16 @@
 
 State/UT- and city-level CO₂ forecasting for all **28 states + 8 union territories** of India, with a secure REST API and an India-map dashboard.
 
+### Signed-out Maharashtra EV demo
+
+Run `make demo` with Node 22+ and open [http://127.0.0.1:4173/demo/](http://127.0.0.1:4173/demo/). The production build uses a checked-in snapshot and a local slider. It needs no registration, database, API or model training.
+
+[![Maharashtra EV walkthrough](reports/maharashtra-ev-demo.png)](reports/maharashtra-ev-demo.png)
+
+The walkthrough shows how shifting road activity to EVs affects modeled transport and power emissions in Maharashtra in 2029. Its ±20% grid-factor sensitivity is an assumption. See the [release report](reports/release.md) for the benchmark and served models, the [data audit](reports/data-audit.md) for source scopes and gaps, and the [run manifest](reports/release-manifest.json) for checksums.
+
+**Retrospective benchmark.** At a five-year horizon, sector TCN scored 2.70 reconciled MASE versus 3.29 for reconciled naïve across 1,135 forecasts of 227 material state-sector cells, with targets from 2020–2024. A second seed scored 3.18. The demo uses LightGBM, which had the lowest five-year reconciled validation MASE.
+
 > **Data honesty.** State emissions are **EDGAR-downscaled estimates**: EDGAR 2025 gridded CO₂, area-weighted to state polygons. They are not official inventories. City values are **proxy estimates** with a confidence tier, never measured inventories.
 
 For city CO₂e forecasts, trailing three-year city shares allocate each reconciled state-sector forecast. Overlapping city shares are capped collectively at 100%; the rest remains an explicit unallocated state amount. City forecasts plus this remainder reconcile to state totals within `1e-6` Mt before public rounding. After rounding city points to five decimals, allow `0.000005 × (number of cities + 1)` Mt per state and year.
@@ -12,7 +22,7 @@ For city CO₂e forecasts, trailing three-year city shares allocate each reconci
   public sources (no API keys)                 offline pipeline (python -m ...)                 serving
  ┌──────────────────────────────┐   ┌─────────────────────────────────────────────┐   ┌─────────────────────────┐
  │ EDGAR 2025 0.1° grids (JRC)  │──▶│ src.data.ingest   → data/processed/*.parquet │   │ PostgreSQL 16 + PostGIS │
- │ CEA CO₂ Baseline DB v22      │   │ src.data.features → leakage-safe windows     │   │  states(geometry) ...   │
+ │ CEA CO₂ Baseline DB v22      │   │ src.data.features → time-ordered windows       │   │  states(geometry) ...   │
  │ MoSPI GSDP / Census (wiki)   │   │ src.train.run     → 11 models, MinT, metrics │──▶│ backend.app.seed        │
  │ World Bank, NASA POWER       │   │ src.explain       → SHAP/perm/attention      │   └───────────┬─────────────┘
  │ OxCGRT, datta07 boundaries   │   │ src.insights      → decoupling, watchlist    │               │
@@ -34,22 +44,24 @@ cp .env.example .env            # then change every secret
 docker compose up --build       # http://localhost:8080   (API docs: http://localhost:8080/docs)
 ```
 
-The first run downloads about 1 GB, ingests it, trains all models (roughly 30–40 min on CPU) and seeds PostGIS. Sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `.env`. Set `CARBONSCOPE_SKIP_TRAIN=1` to skip training.
+A fresh checkout includes the processed historical tables and both production forecast snapshots. Docker seeds PostGIS from these files. Sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `.env`. If the snapshot files are absent, Docker rebuilds them unless `CARBONSCOPE_SKIP_TRAIN=1` is set.
 
 ### Local
 
 Requires Python 3.11+, Node 22, PostgreSQL with PostGIS, and Redis.
 
 ```bash
-make setup
-make ingest        # python -m src.data.ingest [--refresh]
-make train         # python -m src.train.run   (add --fast for a smoke test)
-make explain insights seed
+make setup         # Python and frontend dependencies
+make localdb       # optional local PostGIS and Redis helper
+make seed          # seed PostgreSQL from the checked-in release snapshot
 make api           # :8000
-make worker        # RQ worker for admin retraining
+make worker        # optional RQ worker for admin retraining
 make web           # :5173, proxies /api -> :8000
 make test lint
 ```
+
+If you use `make localdb`, configure `DATABASE_URL` for port 5433 and `REDIS_URL` for port 6380 in your local `.env`. For a full rebuild, `make all` refreshes missing cached inputs, runs both model pipelines, updates chart artifacts and seeds the database. The raw source cache occupies about 7.3 GB for this snapshot. Training time depends on CPU and early stopping. The release smoke and full run times are in the release report. Use `make refresh` to force downloads and record source checksum changes. To reproduce the shipped run, use the processed files named in the manifest.
+
 
 ## Data sources and processing
 
@@ -72,7 +84,7 @@ make test lint
 
 ## Modelling
 
-- **Splits** are by *target* year: train ≤ 2014, validation 2015–2019, test 2020–2024. There is no shuffling across time; shuffling only reorders training samples. Leakage is enforced in `src/data/features.py` and tested in `tests/test_data.py`.
+- **Splits** are by *target* year: train ≤ 2014, validation 2015–2019, test 2020–2024. There is no shuffling across time; shuffling only reorders training samples. Window and decoder time boundaries are tested in `tests/test_data.py`. Inputs come from revised data, including retrospective backcasts and interpolation.
 - **Windows:** 10 input years. Horizons 1–5 are predicted jointly; 1, 3 and 5 are reported. The target is log-growth relative to the last observed year, which makes it scale-free across Uttar Pradesh and Lakshadweep.
 - **Global panel:** one network for all 36 units, with a learned 8-d **state embedding** plus static covariates (region, coastal, UT, income tercile from train-period per-capita GSDP).
 - **Models:**
@@ -80,36 +92,21 @@ make test lint
   - Ridge and LightGBM (quantile) global panels.
   - ARIMA(1,1,0) with trend, top 10 emitters only (refit per origin).
   - LSTM, GRU, TCN, Seq2Seq-GRU with Bahdanau attention.
-  - TFT-lite: static enrichment, variable selection, GRU encoder/decoder with known-future policy covariates, multi-head attention, P10/P50/P90.
+  - TFT-lite: static enrichment, variable selection, GRU encoder/decoder with policy state carried forward from each forecast origin, multi-head attention, P10/P50/P90.
   - DeepAR-style Gaussian head (direct multi-horizon, no ancestral sampling).
 - **Training:** PyTorch Lightning; pinball loss weighted by each state's inverse MASE scale; early stopping on validation MASE; gradient clipping; AdamW; seeded and deterministic.
   - Hyper-parameters are in `configs/models.yaml`. `make tune` (Optuna TPE, 30 trials) writes `configs/tuned/*.yaml`, which override them.
   - MLflow logs to `mlruns/`.
 - **Reconciliation:** MinT (national = Σ states). It uses Schäfer–Strimmer shrinkage when there are more residual rows than series, otherwise the WLS-variance form. The error covariance is estimated from train-split residuals and reused for production forecasts. Both raw and reconciled MASE are reported.
-- **Production forecasts** (2025–2029) come from each model refit on all years with the same hyper-parameters.
+- **Production forecasts** (2025–2029) use the 2024 forecast origin and the documented production fit. The neural fits use 2022–2024 as the monitoring period.
 - **Outputs:**
   - `results/tables/metrics.csv`: model, level, state_code, target, horizon, split, mae, rmse, mape, smape, mase, r2, reconciled_mase, training_time.
   - `results/forecasts.parquet`, `results/backtest.parquet`, `results/model_registry.json`.
   - Checkpoints in `models/checkpoints/`.
 
-### Current results (test 2020–2024, all states, MASE)
+### State benchmark
 
-| Model | h=1 | h=3 | h=5 |
-|---|---|---|---|
-| Seq2Seq-Attention | 1.96 | **3.32** | **3.08** |
-| DeepAR-style | 2.92 | 4.27 | 3.19 |
-| ARIMA (top 10 only) | 1.75 | 3.58 | 3.91 |
-| Naive | 2.18 | 3.84 | 4.02 |
-| TFT-lite | 4.29 | 4.44 | 4.47 |
-| LSTM | 1.86 | 4.05 | 4.68 |
-| LightGBM | **1.72** | 3.83 | 6.25 |
-| Ridge | 2.31 | 5.12 | 11.00 |
-
-MASE is scaled by each state's naive-1 error over the train period. The test window contains the COVID-19 shock, so every model scores above 1.
-
-- **Best by horizon:** Seq2Seq-Attention is best at 3 and 5 years; LightGBM is best at 1 year.
-- **Deep models are unstable on this 36-state panel.** Re-running with only two small UTs' population corrected (v3.1) moved TFT's h=5 score from 2.90 to 4.47. Treat single-run rankings between the deep models as noisy.
-- **Why sector forecasts are served:** the state × sector models (below) are far steadier, which is why State Explorer forecasts are built from the reconciled sector forecasts.
+See the [release report](reports/release.md) and [benchmark audit CSV](reports/forecast-audit.csv) for model-by-model MASE, MAE, coverage and the matched ARIMA top-10 cohort. The retrospective test targets are 2020–2024. The additional origin-restricted cohort excludes forecasts whose origins precede the validation cutoff.
 
 ### Explainability
 
@@ -150,7 +147,7 @@ To tune first: `make tune`, then `make train`.
 
 ## Known limitations and how the design mitigates them
 
-1. **EDGAR downscaling.** EDGAR places emissions using proxies (point sources, population, road networks), so state totals carry roughly ±20–50% uncertainty. Power-plant placement can differ from CEA's. The Data Quality page shows the EDGAR-vs-CEA gap per state.
+1. **EDGAR downscaling.** EDGAR places emissions using proxies such as point sources, population, and road networks. Power estimates and CEA station totals have different source coverage and periods. The Data Quality page shows that gap for each state.
 2. **City estimates.** They are EDGAR cells within a 25 km (metro) or 12 km buffer. Buffers can cross state lines (Delhi NCR's share of IN-DL is above 1) and can include nearby industry (Surat–Hazira, Visakhapatnam). Tier B is metros; tier C is small cities covered by only 1–4 cells. City forecasts are the state forecast × the city's recent share of state emissions.
 3. **Short panel for deep learning.** There are about 35 years per state and about 540 training windows. Mitigations:
    - one global model with state embeddings instead of 36 local models;
@@ -161,9 +158,9 @@ To tune first: `make tune`, then `make train`.
 4. **Imputation and other data gaps.**
    - GSDP before FY2011, and for Ladakh, Lakshadweep and DNH&DD, is imputed (flagged `gsdp_imputed`).
    - CEA data exists only from FY2017.
-   - Policy dummies that are constant over the train period are dropped as features; TFT still sees them as known-future inputs.
-   - Climate comes from one point per state.
-5. **The test period includes COVID-19**, so absolute accuracy is pessimistic for normal years.
+   - The TFT decoder carries forward the origin-year policy state, with future COVID inputs set to zero.
+   - The historical panel uses IMD grids and a NASA POWER city-point fallback.
+5. **Retrospective evaluation.** Training uses revised histories and retrospective interpolations. The benchmark audit includes separate COVID-year, later-year, and origin-restricted cohorts.
 
 ## Repository layout
 
@@ -225,26 +222,9 @@ The backbone is the EDGAR 2025 CO₂, CH₄ and N₂O sub-sector grids: 1,785 fi
   - E13: counterfactual sanity (unit tests in CI).
   - E14: zero-shot transfer to 6 held-out states, using the mean state embedding.
 
-### v2 results (test 2020–2024, material cells; re-run in v3.1 on the corrected panel)
+### State × sector benchmark
 
-| Model | MASE h=1 | h=3 | h=5 | two-level MinT h=5 |
-|---|---|---|---|---|
-| TFT-lite (+state/sector emb.) | 1.44 | **2.49** | **2.28** | **2.50** |
-| MT-GRU (multi-task) | 1.41 | 2.73 | 2.53 | 2.63 |
-| TCN | 1.49 | 2.84 | 2.64 | 2.70 |
-| GRU | 1.53 | 2.71 | 2.66 | 2.76 |
-| MT-TFT (multi-task) | 1.37 | 2.72 | 3.07 | 3.20 |
-| LightGBM | **1.31** | 2.58 | 3.33 | 3.42 |
-| Naive | 1.69 | 3.15 | 3.65 | 3.21 |
-
-Findings, reported as they came out:
-
-- **E10:** bottom-up sector forecasts beat a direct state-total model for most models. For example, GRU scores 1.64 vs 1.99 at h=1 and 2.57 vs 4.24 at h=5.
-- **E11:** multi-task heads do not beat single-task TFT on test at h=5 (MT-GRU 2.53, MT-TFT 3.07 vs TFT 2.28). MT-TFT is best at h=1 (1.37).
-- **E12:** two-level MinT costs about 0.05–0.2 MASE on these cells, but it guarantees Σ cells = state = national exactly.
-- **E14:** GRU transfers zero-shot to held-out states with a modest cost (h=5 MASE 2.49 vs 2.26 when those states are in training). MT-TFT scores 2.86 zero-shot vs 3.70.
-
-Before v3.1, Tamil Nadu agriculture and fuel-exploitation CH₄ were distorted by EDGAR artefacts (see CHANGELOG). The earlier numbers (TFT 2.50 h=5) are superseded.
+See the [release report](reports/release.md) for the rerun, the previously reported TFT-lite and naïve figures, and the comparison with second-seed results. The main sector cohort excludes cells with train mean below 0.01 Mt and uses the 2020–2024 test targets. Production still covers every geography and sector.
 
 ### Scenario engine (`src/scenarios.py`)
 

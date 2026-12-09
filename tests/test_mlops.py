@@ -26,6 +26,15 @@ def test_backtest_score_uses_reconciled_for_sector_level():
     assert mlops.backtest_score({}, "state") is None
 
 
+def test_worker_reports_failed_subprocess_to_rq(monkeypatch):
+    statuses = []
+    monkeypatch.setattr(mlops, "_log", lambda job_id, text, status=None: statuses.append(status))
+    monkeypatch.setattr(mlops, "_run", lambda *args: False)
+    with pytest.raises(RuntimeError, match="step failed: src.train.run"):
+        mlops.run_cycle(1)
+    assert statuses == ["running", "failed"]
+
+
 @pytest.fixture()
 def registry_db():
     dbm.Base.metadata.create_all(dbm.engine())

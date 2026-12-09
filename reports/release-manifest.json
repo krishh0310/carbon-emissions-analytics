@@ -1,0 +1,104 @@
+{
+  "base_commit": "52f535ee73fac7e9495958a1f210099a297942c8",
+  "training_date": "2026-12-09",
+  "historical_cutoff": 2024,
+  "target_splits": {
+    "train_through": 2014,
+    "validation": [
+      2015,
+      2019
+    ],
+    "test": [
+      2020,
+      2024
+    ]
+  },
+  "production_years": [
+    2025,
+    2029
+  ],
+  "selection_metric": {
+    "state": "val_mase_h5",
+    "state_sector": "val_reconciled_mase_h5"
+  },
+  "selected_models": {
+    "state": "gru",
+    "state_sector": "lightgbm"
+  },
+  "seeds": {
+    "production": 42,
+    "neural_sensitivity": 43
+  },
+  "commands": [
+    "python -m src.train.run",
+    "python -m src.train.sector_run",
+    "python -m src.train.run --models lstm,gru,tcn,seq2seq_attn,tft,deepar --no-final",
+    "python -m src.train.sector_run --models gru,tft,mt_gru,mt_tft --no-final --no-transfer",
+    "python -m src.train.sector_run --models tcn,seq2seq_attn --no-final --no-transfer",
+    "python -m scripts.audit_release_forecasts",
+    "python -m scripts.export_ev_demo"
+  ],
+  "threads": {
+    "OMP_NUM_THREADS": 2,
+    "OPENBLAS_NUM_THREADS": 2,
+    "VECLIB_MAXIMUM_THREADS": 2
+  },
+  "environment": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "pyarrow": "25.0.1",
+      "scipy": "1.18.1",
+      "torch": "2.14.0",
+      "lightning": "2.6.6",
+      "lightgbm": "4.7.0",
+      "statsmodels": "0.15.0",
+      "scikit-learn": "1.9.1",
+      "mlflow": "3.16.1"
+    }
+  },
+  "raw_cache_manifest_sha256": "abd42dd60d4b3dbdfcb98ff501596c7de1ffe1a6dd601426b8394d52ec865c45",
+  "training_and_serving_code_sha256": {
+    "src/data/features.py": "b026de9c1b1953673b567d77c86c5884a98d6a0d641df2b540e0c98cbf6b8f67",
+    "src/data/sector_features.py": "91ee1bed69bdc3c00e67e995b169768fa496854a5ee1d0ab8fd479e74bde8230",
+    "src/models/baselines.py": "8341c608dc3cfd298c7992432d29d43b3c288cb05de4e05a7cb5b3c59512bacb",
+    "src/models/deep.py": "7ff7017f6387b23350c538b3977e0a615ef110a8e6e1a4432df442b3fa6a9f85",
+    "src/train/evaluate.py": "273c77c59c0c3763f6dcad9ea11ad5c2e14ce78c96f814e6e10b53f283ca5616",
+    "src/train/run.py": "cfb97a770cc767bd40a08440bcb29c82fbb32c8625bbc74245896aa54729f683",
+    "src/train/sector_run.py": "8006ef0c845c3aafa27a9634e9b807aa1d945e7686583b308d300f77604c815c",
+    "src/train/city_share.py": "c22b7885bf4f4b4f93af8e9bd8f2761be9d27e0ec4d6218bb9c750e720a74f21",
+    "src/scenarios.py": "a89c21cd9d6c67f4465dbd6e096afb5bb73482802b37b1d2b632d471b5e33330"
+  },
+  "files_sha256": {
+    "configs/models.yaml": "e318bd75d5364fb5612371a7e5d17ca508f3710ef743087efef5a74683c0cbc0",
+    "data/processed/city_meta.parquet": "27242c0f09ef577983acd88c3613c7198236d7e629360eaae3c4dc05a0544e18",
+    "data/processed/edgar_state_weights.parquet": "940e77421246d6d7612f4de3a52d5107d8616571fb3b6a44579e33fb06ecabb2",
+    "data/processed/ext_climatetrace_sectors.parquet": "c40652e084473a1408390b0b87ce0273d201e8abc96c2c955e40fffb3da9b9cd",
+    "data/processed/ext_facilities.parquet": "256ae764f810558f2a0b88a1f64461110e517d55e62b46e0819650944fb537d7",
+    "data/processed/ext_owid.parquet": "755999459f3734f2d4068d25429702a45f80577277e1399749b083eb108f481f",
+    "data/processed/ext_worldbank.parquet": "c499cce6f68aac5a261f7972d536daf8d1cb6dfb0cf3834008093c57a6789a29",
+    "data/processed/imd_weights_rain.parquet": "491107f49a9ad9ed3b33b87d854a325472cb359a73d4d4981e468fb2c534515f",
+    "data/processed/imd_weights_temp.parquet": "fa2c3b7ea52234f463be1f947a08e3011aade759140f78e908f8ceb5f2d2854f",
+    "data/processed/india_cities_panel.parquet": "467be8a7eb2119c1e20362eebec873f7f7fceb70f4fe8f08e8ef2eda553b8798",
+    "data/processed/india_cities_sector_history.parquet": "b0784cfa49df84f15985fbb7472e0af0fd394a512aeecf2eb85c5950b12eb393",
+    "data/processed/india_cities_sector_panel.parquet": "a84e3b4d2ec8eaf9ed6fbd15c12692efa78003052e5e609010aa559014d0f2c5",
+    "data/processed/india_sector_features.parquet": "ab2cb3bed4016250cd673419a51b6e1a9c82417c150195f8d7a9e3c82b08a2e7",
+    "data/processed/india_states.geojson": "d5f8dcc17595ec7bfb6d8c3b160e99cc90858d0924ef8f483c6be5bbcf6bcd37",
+    "data/processed/india_states_panel.parquet": "6738642e01397e5279d40aea1a0093aacb45edebdb56c723985716581273d651",
+    "data/processed/india_states_sector_history.parquet": "0f870698a2938002c627e825ce2cfe6cd57fe7e0bd2f5ba28194cfcfe6a989fe",
+    "data/processed/india_states_sector_panel.parquet": "2608d52d0c5cd53fecd27d8dd37eac2c4709b518498c5a90ea89f1369acc80bc",
+    "frontend/src/demo/ev_snapshot.json": "efdc1be1a42ad6c8e701115fa35423cdd28bc0c2419c93a78f151fbdf0b9bfa8",
+    "reports/forecast-audit.csv": "3be8cc6330c261fbbfefc555e405ac384f9152ab3a74cd62a59098392168b08e",
+    "results/backtest.parquet": "1097b1aa399bae3b874663d8f2606763ada7157ce831ca7af6e182bfb3afa749",
+    "results/backtest_sector.parquet": "3b4206ccb79498afbea63e0b55026632cae5d4321502b6add7c07bbedf5316d7",
+    "results/forecasts.parquet": "956dec27d519eff8fad48a1ad7f642f9c72aa14d90c6cd5a7e7b076a21e145df",
+    "results/forecasts_sector.parquet": "4e7fcc7583a6715abcfbe2b44c8244d80709e007d1fa2ebcb750586e4a96c67f",
+    "results/model_registry.json": "5ef1fa6713b6b5e7f4b368fc80909804859071b761616a11b0520b3894202de5",
+    "results/sector_registry.json": "174b52a83aa37556c4e7ccf16e2f63b19d165be57791fdacae63050e06ac105b",
+    "results/tables/experiments.csv": "2991db841782074c8f6c025e7625c19c52e39ed1eee0e75f3b9606cd0ebbc353",
+    "results/tables/metrics.csv": "1aa6bca0d0bb44d0029658db200303648663af61cd3ec8e612669a0ca8e3090f"
+  }
+}

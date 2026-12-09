@@ -166,7 +166,7 @@ def national_drift_base(w: Windows) -> dict[tuple[int, int], float]:
     return out
 
 
-def to_frame(w: Windows, q: np.ndarray, model: str, reconciled: np.ndarray | None = None) -> pd.DataFrame:
+def to_frame(w: Windows, q: np.ndarray, model: str, reconciled: np.ndarray | None = None, *, production: bool = False) -> pd.DataFrame:
     lvl = to_level(w, q)
     rows = []
     for hi, h in enumerate(HORIZONS):
@@ -175,7 +175,11 @@ def to_frame(w: Windows, q: np.ndarray, model: str, reconciled: np.ndarray | Non
             "year": w.origin + h, "p10": lvl[:, hi, 0], "p50": lvl[:, hi, 1], "p90": lvl[:, hi, 2],
             "p50_reconciled": reconciled[:, hi] if reconciled is not None else np.nan,
             "actual": np.expm1(w.base + w.y[:, hi])}))
-    return pd.concat(rows, ignore_index=True)
+    frame = pd.concat(rows, ignore_index=True)
+    if production:
+        cols = ["p10", "p50", "p90", "p50_reconciled"]
+        frame[cols] = frame[cols].clip(lower=0)
+    return frame
 
 
 # ---- v2: two-level hierarchy (national -> states / sectors -> state x sector) ------------------------

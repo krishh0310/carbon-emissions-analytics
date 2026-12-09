@@ -71,8 +71,8 @@ def _raw_digest() -> dict:
 
 
 # ---- registry ------------------------------------------------------------------------------------------
-def register_candidates(db, version: str) -> list[Model]:
-    """Insert every model in the results registries as a candidate version (with its forecasts)."""
+def register_candidates(db, version: str, state_models: list[str] | None = None) -> list[Model]:
+    """Insert candidate versions and their forecasts, excluding state models carried over by a subset run."""
     out = []
     for level, (fname, vkey, _) in LEVEL_REG.items():
         p = RES / fname
@@ -81,6 +81,8 @@ def register_candidates(db, version: str) -> list[Model]:
         reg = json.loads(p.read_text())
         fc = pd.read_parquet(RES / ("forecasts.parquet" if level == "state" else "forecasts_sector.parquet"))
         for name, r in reg.items():
+            if level == "state" and state_models and name not in state_models:
+                continue
             dbn = name if level == "state" else f"s_{name}"
             if db.scalar(select(Model).where(Model.name == dbn, Model.level == level, Model.version == version)):
                 continue
@@ -89,6 +91,8 @@ def register_candidates(db, version: str) -> list[Model]:
             db.add(m)
             db.flush()
             f = fc[fc.model == name]
+            if level == "state" and name == "arima":
+                f = f.dropna(subset=["p50"])
             if level == "state":
                 cp = ROOT / "data" / "processed" / "india_cities_panel.parquet"
                 if cp.exists():  # city fossil-CO2 forecasts = state forecast × city's mean share of state (last 3 yrs)
@@ -301,7 +305,7 @@ def run_cycle(job_id: int, kind: str = "full", models: list[str] | None = None, 
                 raise RuntimeError(f"step failed: {' '.join(cmd[2:3])}")
         version = datetime.now(UTC).strftime("%Y%m%d-%H%M")
         with session() as db:
-            new = register_candidates(db, version)
+            new = register_candidates(db, version, state_models=v1)
         _log(job_id, f"registered {len(new)} candidate versions @ {version}")
         promotion_check(job_id)
         from backend.app.v2 import invalidate_cache
@@ -310,3 +314,4 @@ def run_cycle(job_id: int, kind: str = "full", models: list[str] | None = None, 
         _log(job_id, "done", "succeeded")
     except Exception as e:  # noqa: BLE001
         _log(job_id, f"FAILED: {e}", "failed")
+        raise

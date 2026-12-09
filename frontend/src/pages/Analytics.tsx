@@ -405,12 +405,12 @@ function SourcesTab({ nat }: { nat: any }) {
   const ctYears = Object.keys(nat.climatetrace).map(Number).filter((y) => edgar[y] != null);
   const [y, setY] = useState(ctYears[ctYears.length - 1]);
   const i = nat.years.indexOf(y);
-  const bars = SECTORS.map((s) => ({ sector: SECTOR_LABEL[s], EDGAR: +(nat.sectors[s][i] ?? 0).toFixed(1), "Climate TRACE": nat.climatetrace[y]?.[s] ?? 0 }));
+  const bars = SECTORS.map((s) => ({ sector: SECTOR_LABEL[s], EDGAR: nat.sectors[s][i] ?? null, "Climate TRACE": nat.climatetrace[y]?.[s] ?? null }));
   return (
     <div className="grid gap-4">
-      <ChartCard title="India total GHG — four independent sources" name="sources_total" data={rows} unit="Mt CO₂e/yr (excl. land use)"
-        sub="Differences reflect methods: EDGAR & World Bank (EDGAR-based, AR5) vs OWID (Jones et al. 2023, own GWP basis) vs Climate TRACE (asset/satellite models, 2021+)."
-        how={{ formula: "gap % = (source − EDGAR) ÷ EDGAR", note: "Land-use (LULUCF) and international bunkers excluded everywhere for a like-for-like comparison." }}>
+      <ChartCard title="India total GHG across sources" name="sources_total" data={rows} unit="Mt CO₂e/yr (excl. land use)"
+        sub="EDGAR sums state polygons and three gases with AR6 weights. World Bank derives its national series from EDGAR. OWID and Climate TRACE use separate national estimates."
+        how={{ formula: "Totals use each source's published CO₂e basis", note: "Geography, gas weights, sector coverage and methods can differ. Gaps between series include these scope effects." }}>
         <ResponsiveContainer width="100%" height={340}>
           <LineChart data={rows}>
             <CartesianGrid strokeDasharray="3 3" stroke="#64748b33" />
@@ -425,7 +425,7 @@ function SourcesTab({ nat }: { nat: any }) {
       {ctYears.length > 0 && (
         <ChartCard title={`By sector: EDGAR vs Climate TRACE, ${y}`} name="sources_sector" data={bars} unit="Mt CO₂e" source="EDGAR 2025 · Climate TRACE v6"
           right={<Select value={y} onChange={(e) => setY(+e.target.value)}>{ctYears.map((x) => <option key={x}>{x}</option>)}</Select>}
-          sub="Climate TRACE subsectors mapped to CarbonScope sectors; coal mining, oil & gas operations → Other.">
+          sub="Climate TRACE subsectors map to CarbonScope sectors. Missing source values stay blank. Geography and source coverage may differ.">
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={bars}>
               <CartesianGrid strokeDasharray="3 3" stroke="#64748b33" />

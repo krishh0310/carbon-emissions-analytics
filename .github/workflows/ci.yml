@@ -28,3 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cp .env.example .env && docker compose build
+      - run: docker compose up -d --wait --wait-timeout 120
+      - run: curl -fsS http://localhost:8080/demo/ | grep -F 'Maharashtra EV walkthrough'
+      - run: docker compose logs --no-color
+        if: failure()

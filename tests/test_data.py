@@ -90,9 +90,11 @@ def test_future_values_do_not_change_past_features():
     w1, prep = make_windows(df, 8)
     raw = synthetic_panel()
     raw.loc[raw.year > 2010, "co2_mt"] *= 3
+    raw.loc[raw.year > 2010, "ev_policy_dummy"] = 1
     w2, _ = make_windows(engineer(raw), 8, prep)
     early = w1.origin <= 2010
     np.testing.assert_allclose(w1.X[early], w2.X[early], atol=1e-6)
+    np.testing.assert_array_equal(w1.fut[early], w2.fut[early])
 
 
 def test_lag_features_are_strictly_past():

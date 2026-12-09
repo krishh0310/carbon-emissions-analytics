@@ -2,7 +2,7 @@ PY ?= .venv/bin/python
 export MLFLOW_DISABLE_AGENT_HINT=1
 
 
-.PHONY: scheduler cycle drift
+.PHONY: scheduler cycle drift demo
 .PHONY: localdb external setup ingest refresh train train-fast train-sectors flow tune explain insights seed api worker web test lint up down paper all
 
 setup:            ## create venv + install everything
@@ -52,6 +52,8 @@ worker:
 	OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES .venv/bin/rq worker carbonscope --url $${REDIS_URL:-redis://localhost:6379/0}
 web:
 	cd frontend && npm run dev
+demo:              ## build and serve the signed-out demo at http://127.0.0.1:4173/demo/
+	cd frontend && npm ci && npm run build && npm run preview -- --host 127.0.0.1 --strictPort
 
 test:
 	$(PY) -m pytest -q

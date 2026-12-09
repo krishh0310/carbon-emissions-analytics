@@ -22,6 +22,10 @@ def test_coverage_contract_catches_missing_horizons():
     require_sector_coverage(frame, codes, 2024)
     with pytest.raises(ValueError, match="coverage incomplete"):
         require_sector_coverage(frame.iloc[:-1], codes, 2024)
+    invalid = frame.astype({"p90": float})
+    invalid.loc[0, "p90"] = np.inf
+    with pytest.raises(ValueError, match="coverage incomplete"):
+        require_sector_coverage(invalid, codes, 2024)
     cities = pd.DataFrame([{"city_id": cid, "year": y, "p10": 1, "p50": 2, "p90": 3}
                            for cid in range(64) for y in range(2025, 2030)])
     require_city_coverage(cities, list(range(64)), 2024)
