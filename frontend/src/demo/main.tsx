@@ -10,7 +10,7 @@ const number = (n: number, digits = 2) => n.toLocaleString("en-IN", {
 const signed = (n: number) => `${n < 0 ? "−" : n > 0 ? "+" : ""}${number(Math.abs(n))}`;
 const mt = "MtCO₂e";
 
-function Walkthrough() {
+export function Walkthrough() {
   const [share, setShare] = useState(DEFAULT_SHARE);
   const road = snapshot.transport_per_pp * share;
   const power = snapshot.power_per_pp * share;

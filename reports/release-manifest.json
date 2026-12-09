@@ -99,6 +99,13 @@
     "results/model_registry.json": "5ef1fa6713b6b5e7f4b368fc80909804859071b761616a11b0520b3894202de5",
     "results/sector_registry.json": "174b52a83aa37556c4e7ccf16e2f63b19d165be57791fdacae63050e06ac105b",
     "results/tables/experiments.csv": "2991db841782074c8f6c025e7625c19c52e39ed1eee0e75f3b9606cd0ebbc353",
-    "results/tables/metrics.csv": "1aa6bca0d0bb44d0029658db200303648663af61cd3ec8e612669a0ca8e3090f"
+    "results/tables/metrics.csv": "1aa6bca0d0bb44d0029658db200303648663af61cd3ec8e612669a0ca8e3090f",
+    "frontend/package-lock.json": "dbece26e5e604eea708024e35a5007257442680330b8f5c8c3e4f1a9b93c6aba"
+  },
+  "decoder_ablation": {
+    "base_commit": "52f535ee73fac7e9495958a1f210099a297942c8",
+    "seed": 42,
+    "command": "python -m src.train.sector_run --models tft,naive --no-final --no-transfer",
+    "purpose": "compare old decoder with current decoder on the same data and environment"
   }
 }
